@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Conciliador Fiscal y Bancario — Manos a la IA E03</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <div>
+      <div class="brand-name">Fiscalistas<span>.AI</span> · Manos a la IA · Episodio 03</div>
+      <h1>Conciliador Fiscal y Bancario</h1>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge badge-gold" id="badge-version">Versión de respaldo preparada antes de la sesión</span>
+    <span class="badge">Datos sintéticos · sin validez fiscal</span>
+    <span class="badge badge-ok" id="badge-offline">Procesamiento 100 % local</span>
+  </div>
+</header>
+
+<main>
+  <section class="steps" aria-label="Carga de documentos">
+    <div class="card step">
+      <h2><span class="num">1</span> XML de CFDI</h2>
+      <div class="drop" id="drop-xml" tabindex="0" role="button" aria-label="Seleccionar archivos XML">
+        <strong>Arrastre los XML aquí</strong><br><small>o haga clic para seleccionarlos · ingreso (PUE/PPD) y pago (REP 2.0)</small>
+        <input type="file" id="file-xml" accept=".xml,.txt,text/xml,application/xml" multiple hidden>
+      </div>
+      <div class="stage" id="stage-xml" aria-live="polite">Sin archivos seleccionados</div>
+      <button class="btn btn-ghost" id="clear-xml" type="button">Quitar selección de XML</button>
+    </div>
+    <div class="card step">
+      <h2><span class="num">2</span> Estado de cuenta PDF</h2>
+      <div class="drop" id="drop-pdf" tabindex="0" role="button" aria-label="Seleccionar PDF">
+        <strong>Arrastre el PDF original aquí</strong><br><small>o haga clic · se lee directamente, sin convertir a Excel</small>
+        <input type="file" id="file-pdf" accept=".pdf,application/pdf" hidden>
+      </div>
+      <div class="stage" id="stage-pdf" aria-live="polite">Sin PDF seleccionado</div>
+      <button class="btn btn-ghost" id="clear-pdf" type="button">Quitar PDF</button>
+    </div>
+    <div class="card step step-run">
+      <h2><span class="num">3</span> Procesar</h2>
+      <button class="btn btn-primary" id="run" type="button" disabled>Procesar y conciliar</button>
+      <button class="btn btn-gold" id="export" type="button" disabled>Exportar a Excel</button>
+      <button class="btn btn-danger" id="reset" type="button">Reiniciar práctica</button>
+      <div id="reset-confirm" class="confirm" hidden>
+        ¿Borrar archivos seleccionados y resultados?
+        <button class="btn btn-danger" id="reset-yes" type="button">Sí, reiniciar</button>
+        <button class="btn btn-ghost" id="reset-no" type="button">Cancelar</button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div id="attempt" class="attempt" hidden role="alert"></div>
+
+  <nav class="tabs" role="tablist" aria-label="Vistas">
+    <button role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
+    <button role="tab" data-tab="pue" aria-selected="false">Facturas PUE</button>
+    <button role="tab" data-tab="ppd" aria-selected="false">Facturas PPD</button>
+    <button role="tab" data-tab="rep" aria-selected="false">REP</button>
+    <button role="tab" data-tab="banco" aria-selected="false">Movimientos bancarios</button>
+    <button role="tab" data-tab="conc" aria-selected="false">Conciliaciones</button>
+    <button role="tab" data-tab="exc" aria-selected="false">Excepciones</button>
+    <button role="tab" data-tab="traza" aria-selected="false">Trazabilidad</button>
+    <button role="tab" data-tab="archivos" aria-selected="false">Archivos</button>
+  </nav>
+
+  <section class="filters" id="filters" hidden>
+    <label>Buscar <input type="search" id="f-text" placeholder="proveedor, folio, UUID, referencia…"></label>
+    <label>Estado <select id="f-estado"><option value="">(todos)</option></select></label>
+    <span id="f-count" class="muted"></span>
+  </section>
+
+  <section id="view" class="view" aria-live="polite"></section>
+</main>
+
+<footer>
+  Aplicación de respaldo preparada antes de la sesión. No sustituye la validación del SAT ni el juicio del fiscalista. Los XML del laboratorio son sintéticos: sin sellos, certificados ni timbrado reales.
+  <br>Claude construye. ChatGPT verifica. El contador decide.
+</footer>
+
+<script src="vendor/pdfjs/pdf.min.js"></script>
+<script src="vendor/pdfjs/pdf.worker.min.js"></script>
+<script src="vendor/exceljs/exceljs.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/export.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

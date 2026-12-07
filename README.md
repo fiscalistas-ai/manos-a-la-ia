@@ -12,7 +12,7 @@ Biblioteca pública de prácticas de [Fiscalistas.AI](https://fiscalistas.ai/). 
 |---|---|---|---|
 | 01 · 18 nov 2026 | De Excel a dashboard con IA | [Abrir práctica](episodios/01-dashboard/) | [Ver transmisión](https://www.youtube.com/live/44lfNpzv--E) |
 | 02 · 25 nov 2026 | Dashboard reutilizable | [Abrir práctica](episodios/02-dashboard-reutilizable/) | [Ver transmisión](https://youtube.com/live/XhJnVCZx3W8) |
-| 03 · 2 dic 2026 | Conciliador de CFDI y pagos | Se publicarán después del episodio | Por anunciar |
+| 03 · 2 dic 2026 | Conciliador de CFDI y pagos | [Abrir práctica](episodios/03-conciliador-cfdi/) | Por anunciar |
 | 04 · 9 dic 2026 | Analizador de XML de nómina | Se publicarán después del episodio | Por anunciar |
 
 Las fechas futuras son tentativas hasta confirmarse los eventos. Los materiales de episodios futuros se publicarán después de revisarlos.

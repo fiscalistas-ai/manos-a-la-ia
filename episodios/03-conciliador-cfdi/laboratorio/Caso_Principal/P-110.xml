@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<cfdi:Comprobante xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/Pagos20 http://www.sat.gob.mx/sitio_internet/cfd/Pagos/Pagos20.xsd" xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:pago20="http://www.sat.gob.mx/Pagos20" xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" Version="4.0" Serie="DEMO" Folio="P-110" Fecha="2026-05-27T12:00:00" SubTotal="0.00" Moneda="XXX" Total="0.00" TipoDeComprobante="P" Exportacion="01" LugarExpedicion="66269" Sello="DEMO_NO_VALIDO" Certificado="DEMO_NO_VALIDO" NoCertificado="00000000000000000000">
+  <!--DOCUMENTO SINTETICO SIN VALIDEZ FISCAL-->
+  <cfdi:Emisor Rfc="DEM000012AAA" Nombre="SEGURIDAD Y VIGILANCIA SEGA" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="DEMO010101AAA" Nombre="CONTRIBUYENTE DEMO LABORATORIO" DomicilioFiscalReceptor="66269" RegimenFiscalReceptor="601" UsoCFDI="CP01"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="84111506" Cantidad="1" ClaveUnidad="ACT" Descripcion="Pago" ValorUnitario="0" Importe="0" ObjetoImp="01"/>
+  </cfdi:Conceptos>
+  <cfdi:Complemento>
+    <pago20:Pagos Version="2.0">
+      <pago20:Totales TotalTrasladosBaseIVA16="26412.92" TotalTrasladosImpuestoIVA16="4226.07" MontoTotalPagos="30638.99"/>
+      <pago20:Pago FechaPago="2026-05-26T12:00:00" FormaDePagoP="03" MonedaP="MXN" TipoCambioP="1" Monto="30638.99" NumOperacion="110">
+        <pago20:DoctoRelacionado IdDocumento="8FFA790D-7A3B-5EFC-85D0-9308C2607184" MonedaDR="MXN" EquivalenciaDR="1" NumParcialidad="1" ImpSaldoAnt="30638.99" ImpPagado="30638.99" ImpSaldoInsoluto="0.00" ObjetoImpDR="02">
+          <pago20:ImpuestosDR>
+            <pago20:TrasladosDR>
+              <pago20:TrasladoDR BaseDR="26412.922414" ImpuestoDR="002" TipoFactorDR="Tasa" TasaOCuotaDR="0.160000" ImporteDR="4226.067586"/>
+            </pago20:TrasladosDR>
+          </pago20:ImpuestosDR>
+        </pago20:DoctoRelacionado>
+        <pago20:ImpuestosP>
+          <pago20:TrasladosP>
+            <pago20:TrasladoP BaseP="26412.92" ImpuestoP="002" TipoFactorP="Tasa" TasaOCuotaP="0.160000" ImporteP="4226.07"/>
+          </pago20:TrasladosP>
+        </pago20:ImpuestosP>
+      </pago20:Pago>
+    </pago20:Pagos>
+    <tfd:TimbreFiscalDigital Version="1.1" UUID="16C2C0F3-3D70-5904-A509-19D7E886E630" FechaTimbrado="2026-05-31T12:00:00" RfcProvCertif="DEMO010101AAA" SelloCFD="DEMO" NoCertificadoSAT="00000000000000000000" SelloSAT="DEMO"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>
