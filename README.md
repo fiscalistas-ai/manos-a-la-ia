@@ -26,6 +26,22 @@ Fechas futuras sujetas a confirmación. Los materiales se publican después de r
 
 Elige un episodio. Descarga sus fuentes, construye con los prompts, verifica en una conversación independiente y consulta las respuestas de referencia **solo al final**.
 
+## Descargas del episodio 03 · v1.0.0
+
+[Release e03-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e03-v1.0.0) · **Manos a la IA #03 — Conciliador CFDI y bancos**
+
+| Paquete | Descarga directa |
+|---|---|
+| Laboratorio XML + PDF, sin respuestas ni aplicación | [E03_Laboratorio.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Laboratorio.zip) |
+| Nueve prompts originales | [E03_Prompts.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Prompts.zip) |
+| Aplicación completa · versión de respaldo preparada antes de la sesión | [E03_Conciliador_Respaldo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Conciliador_Respaldo.zip) |
+| Kit completo, con referencias separadas para consultar al final | [E03_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Kit_Completo.zip) |
+| Huellas SHA-256 de los cuatro ZIP | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/SHA256SUMS.txt) |
+
+Extrae todo el paquete. Para la auditoría independiente del Prompt 03 adjunta únicamente el PDF y `Caso_Principal.zip` del laboratorio; no adjuntes el kit completo, la aplicación ni `respuestas-referencia/`. La aplicación de respaldo no es la construida en vivo. La grabación corregida sigue pendiente.
+
+[Procedimiento para publicar futuros episodios](docs/PUBLICAR_EPISODIOS.md).
+
 ## Alcance y privacidad
 
 Datos ficticios. Los resultados no sustituyen el criterio profesional, auditorías ni validación oficial del SAT. No publicamos datos de clientes, cédulas privadas de preparación ni código propietario de productos comerciales.

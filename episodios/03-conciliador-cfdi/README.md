@@ -6,6 +6,22 @@ Construye tu propio conciliador local: lee los XML de CFDI 4.0 (ingreso PUE y PP
 
 ## Descargas
 
+### Release v1.0.0
+
+[Manos a la IA #03 — Conciliador CFDI y bancos](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e03-v1.0.0)
+
+| Paquete | Descarga directa |
+|---|---|
+| Laboratorio original XML + PDF, sin respuestas ni aplicación | [E03_Laboratorio.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Laboratorio.zip) |
+| Nueve prompts originales | [E03_Prompts.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Prompts.zip) |
+| Aplicación completa · versión de respaldo preparada antes de la sesión | [E03_Conciliador_Respaldo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Conciliador_Respaldo.zip) |
+| Kit completo, con respuestas de referencia separadas | [E03_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Kit_Completo.zip) |
+| Huellas SHA-256 de los cuatro ZIP | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/SHA256SUMS.txt) |
+
+Todos extraen la carpeta `E03/`. En el kit, consulta `respuestas-referencia/VALIDACION.md` **solo al terminar** la auditoría. No adjuntes el kit completo ni la aplicación de respaldo al Prompt 03: usa únicamente el PDF y `Caso_Principal.zip` del laboratorio. La grabación corregida está pendiente; no hay enlace de video publicado para este episodio.
+
+### Archivos individuales para adjuntar
+
 | Archivo | Descarga directa |
 |---|---|
 | Estado de cuenta PDF | [PDF](https://raw.githubusercontent.com/fiscalistas-ai/manos-a-la-ia/main/episodios/03-conciliador-cfdi/laboratorio/Estado_de_cuenta_Mayo_2026.pdf) |
@@ -13,7 +29,7 @@ Construye tu propio conciliador local: lee los XML de CFDI 4.0 (ingreso PUE y PP
 | Caso alternativo (15 XML) | [ZIP](https://raw.githubusercontent.com/fiscalistas-ai/manos-a-la-ia/main/episodios/03-conciliador-cfdi/laboratorio/Paquetes_para_adjuntar/Caso_Alternativo.zip) |
 | Casos inválidos | [ZIP](https://raw.githubusercontent.com/fiscalistas-ai/manos-a-la-ia/main/episodios/03-conciliador-cfdi/laboratorio/Paquetes_para_adjuntar/Casos_Invalidos.zip) |
 
-Para obtener la aplicación de respaldo y sus dependencias, [descarga el repositorio completo](https://github.com/fiscalistas-ai/manos-a-la-ia/archive/refs/heads/main.zip), extrae el ZIP y abre la carpeta de este episodio. No adjuntes el repositorio completo a las IA.
+Para obtener la aplicación de respaldo y sus dependencias, descarga `E03_Conciliador_Respaldo.zip` de la tabla anterior, extrae todo el ZIP y sigue `E03/conciliador-respaldo/README.md`. No adjuntes el repositorio completo a las IA. [Procedimiento reutilizable de publicación](../../docs/PUBLICAR_EPISODIOS.md).
 
 ## Elige tu ruta
 

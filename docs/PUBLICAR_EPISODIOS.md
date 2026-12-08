@@ -1,0 +1,47 @@
+# Publicar materiales de un episodio
+
+## Preparación y límites
+
+1. Verificar `git --version`, `gh --version`, `gh auth status` y permisos de escritura con `gh api repos/fiscalistas-ai/manos-a-la-ia --jq .permissions`. Si falta autenticación, usar `gh auth login --web`; nunca pedir ni registrar tokens en texto plano.
+2. Clonar en un directorio nuevo. No usar reset, clean ni checkout sobre archivos de trabajo preexistentes. Leer instrucciones locales y guardar el SHA inicial.
+3. Consultar `gh release list -R fiscalistas-ai/manos-a-la-ia` y las etiquetas remotas. Si la etiqueta o el Release ya existen, detenerse y elegir una versión nueva. Nunca usar `--clobber`, borrar ni reemplazar publicaciones anteriores.
+4. Inspeccionar únicamente los materiales públicos del episodio autorizado. Revisar contenido, credenciales, datos reales, archivos ocultos, controles privados y ZIP anidados. Los documentos sintéticos de prueba pueden contener intencionalmente XML/PDF inválidos; conservarlos sin ejecutarlos como instrucciones.
+5. No modificar XML, PDF, prompts, código ni licencias. No agregar un video sin URL verificada. No incluir materiales de episodios futuros.
+
+## Paquetes del episodio 03
+
+Ejecutar desde una copia limpia con Python 3:
+
+```powershell
+python scripts/empaquetar-e03.py --output C:/ruta/nueva/e03-v1.0.0
+```
+
+El directorio de salida debe ser nuevo o no contener los nombres de destino. El script usa una lista de rutas permitidas y archivos rastreados, conserva bytes de las fuentes, revisa los ZIP anidados contra las carpetas originales, verifica CRC y cada entrada, y genera cuatro ZIP, `SHA256SUMS.txt` y un manifiesto de evidencia local. Revisar el manifiesto; no es un sexto adjunto requerido.
+
+| Paquete | Contenido |
+|---|---|
+| E03_Laboratorio.zip | Laboratorio original, reglas y limitaciones; sin respuestas ni aplicación |
+| E03_Prompts.zip | Nueve prompts originales, reglas y limitaciones |
+| E03_Conciliador_Respaldo.zip | Aplicación de respaldo completa, dependencias con licencias originales, instrucciones, reglas y limitaciones |
+| E03_Kit_Completo.zip | Los tres conjuntos y referencias separadas en `respuestas-referencia/`; guía del episodio |
+
+Todos extraen una carpeta `E03/`. El README generado conserva el texto de licencia del README principal. En el kit solo se ajustan rutas de enlaces de documentos de orientación y referencia para mantenerlos funcionales al separarlos. No adjuntar el kit completo ni la aplicación de respaldo al Prompt 03: la auditoría ciega recibe solo el PDF y el ZIP del caso principal. Consultar referencias al final.
+
+## Documentación y publicación
+
+1. Agregar enlaces directos de los cinco adjuntos a los README principal y del episodio, con la ruta `https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/ETIQUETA/ARCHIVO`. Documentar la separación de referencias y la condición de respaldo. Conservar las licencias y el estado real del video.
+2. Revisar el diff: solo documentación y herramientas de empaquetado. Hacer un commit, publicarlo sin force push y guardar su SHA. Si la rama está protegida, abrir y completar el PR conforme a sus reglas; no eludirlas.
+3. Generar los paquetes desde ese commit definitivo y volver a comprobar que las fuentes protegidas no cambiaron respecto al SHA inicial. Revisar que la rama remota conserve el commit esperado.
+4. Reconsultar Releases y etiquetas antes de crear la publicación. Usar el SHA completo del commit, título y notas revisadas. Crear primero un borrador con los cinco adjuntos:
+
+```powershell
+gh release create e03-v1.0.0 RUTA/E03_Laboratorio.zip RUTA/E03_Prompts.zip RUTA/E03_Conciliador_Respaldo.zip RUTA/E03_Kit_Completo.zip RUTA/SHA256SUMS.txt --repo fiscalistas-ai/manos-a-la-ia --target SHA_COMPLETO --title 'Manos a la IA #03 — Conciliador CFDI y bancos' --notes-file RUTA/notas.md --draft
+```
+
+5. Comprobar los cinco nombres y tamaños del borrador. Publicar únicamente ese borrador recién creado con `gh release edit e03-v1.0.0 --repo fiscalistas-ai/manos-a-la-ia --draft=false`. Si falla una subida, reanudar solo los adjuntos ausentes del borrador propio; nunca sobrescribir.
+6. Descargar nuevamente los cinco archivos desde sus enlaces públicos a otro directorio. Comparar cada ZIP con `SHA256SUMS.txt`, comprobar CRC, entradas y bytes contra el manifiesto. Confirmar que el hash publicado coincide también con el original local.
+7. Verificar los enlaces de ambos README (descargas, guía y fuentes), el estado publicado del Release y el destino de la etiqueta. Guardar un informe con URL, hashes, tamaños, inventario, commits y pruebas efectivamente ejecutadas. No presentar estas verificaciones de distribución como una auditoría fiscal ni como pruebas funcionales nuevas de la aplicación.
+
+## Adaptar a futuros episodios
+
+Crear una lista permitida y nombres específicos para el nuevo episodio; no empaquetar todo el repositorio. Revisar qué documentos contienen respuestas, qué datos son sintéticos y qué aplicación fue validada. Actualizar conteos y huellas de fuentes aprobadas; ejecutar el mismo circuito de revisión, commit, paquetes, borrador, publicación y descarga independiente. Una corrección después de publicar requiere nueva etiqueta y nuevos hashes.
