@@ -45,3 +45,20 @@ gh release create e03-v1.0.0 RUTA/E03_Laboratorio.zip RUTA/E03_Prompts.zip RUTA/
 ## Adaptar a futuros episodios
 
 Crear una lista permitida y nombres específicos para el nuevo episodio; no empaquetar todo el repositorio. Revisar qué documentos contienen respuestas, qué datos son sintéticos y qué aplicación fue validada. Actualizar conteos y huellas de fuentes aprobadas; ejecutar el mismo circuito de revisión, commit, paquetes, borrador, publicación y descarga independiente. Una corrección después de publicar requiere nueva etiqueta y nuevos hashes.
+
+## Paquetes de los episodios 01 y 02
+
+Aplicar el mismo circuito de preparación, commit, borrador, publicación y descarga independiente descrito arriba. Usar el empaquetador específico con lista exacta de fuentes autorizadas:
+
+```powershell
+python scripts/empaquetar-dashboards.py --episode 01 --output C:/ruta/nueva/e01-v1.0.0
+python scripts/empaquetar-dashboards.py --episode 02 --output C:/ruta/nueva/e02-v1.0.0
+```
+
+Cada ejecución genera `E0N_Laboratorio.zip`, `E0N_Prompts.zip`, `E0N_Aplicacion_HTML.zip`, `E0N_Kit_Completo.zip`, `SHA256SUMS.txt` y un manifiesto local. Publicar solo los cuatro ZIP y el archivo de hashes. Las respuestas se conservan en `respuestas-referencia/VALIDACION.md` dentro del kit, fuera del laboratorio y de los otros paquetes. El HTML se conserva byte por byte, separado de los Excel para la auditoría independiente.
+
+E01 incluye un Excel y cinco prompts. Su HTML es el ejemplo de ensayo publicado como respaldo, no una versión acreditada de la sesión en vivo; mantiene la solicitud original de fuentes a Google Fonts. E02 incluye los Excel nuevo e inválido y, además, el Excel original de E01; su kit incorpora el HTML base de E01 en `base-e01/` para reproducir la construcción. El HTML reutilizable de E02 sí está documentado como versión de la sesión en vivo. No reemplazar ninguna aplicación por una variante de ensayo ni modificar sus bytes.
+
+Usar etiquetas `e01-v1.0.0` / `e02-v1.0.0` y títulos `Dashboard ejecutivo con IA` / `Dashboard reutilizable con IA`. Al crear estos Releases históricos, agregar `--latest=false` para conservar E03 como publicación más reciente. Antes y después, comparar los metadatos estables y las huellas de los cinco adjuntos de E03; no editar ese Release. Los contadores de descarga pueden aumentar al comprobarlo.
+
+Para el Prompt 3 de E01, adjuntar solo `laboratorio/movimientos.xlsx`; para el de E02, solo `laboratorio/movimientos.xlsx` y `laboratorio/movimientos-nuevos.xlsx`. No incluir respuestas, HTML ni resultados de Claude. El archivo inválido de E02 se reserva para las pruebas indicadas en la guía. Conservar todos los Excel, prompts, HTML, validaciones y licencias originales; solo adaptar las rutas de enlaces en las copias de orientación incluidas en los kits.

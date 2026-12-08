@@ -3,6 +3,24 @@
 **Video:** https://www.youtube.com/live/44lfNpzv--E  
 **Fecha:** 18 de noviembre de 2026
 
+## Descargas del episodio 01 · v1.0.0
+
+[Release e01-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) · **Dashboard ejecutivo con IA**
+
+| Paquete | Descarga directa |
+|---|---|
+| Excel de práctica, sin HTML ni respuestas | [E01_Laboratorio.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e01-v1.0.0/E01_Laboratorio.zip) |
+| Cinco prompts originales | [E01_Prompts.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e01-v1.0.0/E01_Prompts.zip) |
+| Aplicación HTML original publicada | [E01_Aplicacion_HTML.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e01-v1.0.0/E01_Aplicacion_HTML.zip) |
+| Kit completo, con referencias separadas | [E01_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e01-v1.0.0/E01_Kit_Completo.zip) |
+| Huellas SHA-256 de los cuatro ZIP | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e01-v1.0.0/SHA256SUMS.txt) |
+
+Todos extraen `E01/`. Para la auditoría independiente del Prompt 3, adjunta únicamente el Excel del laboratorio; no adjuntes el kit completo, el HTML ni `respuestas-referencia/`. Consulta las referencias solo al terminar.
+
+El HTML de E01 es el ejemplo de ensayo publicado como respaldo; no se afirma que sea el archivo producido en vivo. Se conserva intacto y mantiene su solicitud original de fuentes a Google Fonts.
+
+[Procedimiento reutilizable de publicación](../../docs/PUBLICAR_EPISODIOS.md).
+
 ## Qué se hizo
 
 Partimos de 240 movimientos contables ficticios de nueve columnas, en una sola hoja llamada `Movimientos`. Claude construyó un dashboard y se le pidió incorporar un indicador de margen. ChatGPT realizó cálculos independientes y revisiones del HTML.

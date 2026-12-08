@@ -4,6 +4,24 @@
 
 [Ver sesión completa en YouTube](https://youtube.com/live/XhJnVCZx3W8)
 
+## Descargas del episodio 02 · v1.0.0
+
+[Release e02-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) · **Dashboard reutilizable con IA**
+
+| Paquete | Descarga directa |
+|---|---|
+| Excel de práctica, sin HTML ni respuestas | [E02_Laboratorio.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e02-v1.0.0/E02_Laboratorio.zip) |
+| Cinco prompts originales | [E02_Prompts.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e02-v1.0.0/E02_Prompts.zip) |
+| Aplicación HTML original publicada | [E02_Aplicacion_HTML.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e02-v1.0.0/E02_Aplicacion_HTML.zip) |
+| Kit completo, con referencias separadas | [E02_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e02-v1.0.0/E02_Kit_Completo.zip) |
+| Huellas SHA-256 de los cuatro ZIP | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e02-v1.0.0/SHA256SUMS.txt) |
+
+Todos extraen `E02/`. Para la auditoría independiente del Prompt 3, adjunta únicamente los dos Excel válidos del laboratorio; no adjuntes el kit completo, el HTML ni `respuestas-referencia/`. Consulta las referencias solo al terminar.
+
+El HTML de E02 es la versión v4 de la sesión en vivo y se conserva intacto. El kit incluye también el HTML base y el Excel original de E01 necesarios para construir la evolución. La auditoría del ensayo previo no se transfiere automáticamente a la versión en vivo.
+
+[Procedimiento reutilizable de publicación](../../docs/PUBLICAR_EPISODIOS.md).
+
 ## Materiales
 - [Dashboard base E01](../01-dashboard/dashboard-ejemplo.html)
 - [Excel original (240 movimientos)](../01-dashboard/movimientos.xlsx)
