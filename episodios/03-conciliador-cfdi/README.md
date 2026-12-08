@@ -4,6 +4,23 @@
 
 Construye tu propio conciliador local: lee los XML de CFDI 4.0 (ingreso PUE y PPD, y pagos con Complemento de Recepción de Pagos 2.0) y el estado de cuenta bancario original en PDF, sin pasar nada a Excel.
 
+## Descargas
+
+| Archivo | Descarga directa |
+|---|---|
+| Estado de cuenta PDF | [PDF](https://raw.githubusercontent.com/fiscalistas-ai/manos-a-la-ia/main/episodios/03-conciliador-cfdi/laboratorio/Estado_de_cuenta_Mayo_2026.pdf) |
+| Caso principal (71 XML) | [ZIP](https://raw.githubusercontent.com/fiscalistas-ai/manos-a-la-ia/main/episodios/03-conciliador-cfdi/laboratorio/Paquetes_para_adjuntar/Caso_Principal.zip) |
+| Caso alternativo (15 XML) | [ZIP](https://raw.githubusercontent.com/fiscalistas-ai/manos-a-la-ia/main/episodios/03-conciliador-cfdi/laboratorio/Paquetes_para_adjuntar/Caso_Alternativo.zip) |
+| Casos inválidos | [ZIP](https://raw.githubusercontent.com/fiscalistas-ai/manos-a-la-ia/main/episodios/03-conciliador-cfdi/laboratorio/Paquetes_para_adjuntar/Casos_Invalidos.zip) |
+
+Para obtener la aplicación de respaldo y sus dependencias, [descarga el repositorio completo](https://github.com/fiscalistas-ai/manos-a-la-ia/archive/refs/heads/main.zip), extrae el ZIP y abre la carpeta de este episodio. No adjuntes el repositorio completo a las IA.
+
+## Elige tu ruta
+
+**A — Construir y auditar:** sigue la ruta principal 01C → 01D → 02 → 03 → 04 descrita abajo. Consulta las respuestas únicamente al final.
+
+**B — Explorar:** abre [el conciliador de respaldo](conciliador-respaldo/) siguiendo su README, carga el PDF y los XML extraídos del ZIP principal. No es la aplicación construida en vivo.
+
 ## Materiales
 - [Laboratorio fiscal XML + PDF](laboratorio/): estado de cuenta ficticio, 71 XML del caso principal, un caso alternativo y casos inválidos. Lee su [README](laboratorio/README.md).
 - [Nueve prompts de la práctica](prompts/)
@@ -26,7 +43,7 @@ Trabaja en una carpeta nueva, **fuera** de este repositorio, y copia en ella sol
 2. Abre Claude Code en esa carpeta y ejecuta el [Prompt 01C](prompts/01c-claude-code-etapa-a.md) (etapa A: versión funcional).
 3. Cuando la aplicación cargue los 71 XML y el PDF y muestre el control de integridad bancaria, ejecuta en la misma carpeta y conversación el [Prompt 01D](prompts/01d-claude-code-etapa-b.md) (etapa B: trazabilidad, exportación a Excel y robustez).
 
-Alternativas para construir:
+### Alternativas y perfeccionamiento (opcionales)
 
 - [Prompt 01B](prompts/01b-claude-code-construccion.md): Claude Code construye la versión completa con un solo prompt, en la misma carpeta de trabajo del paso 1. Tarda más.
 - [Prompt 01](prompts/01-claude-construccion.md): Claude en chat, en una conversación nueva. Adjunta los 11 archivos de [`Muestra_para_Claude`](laboratorio/Paquetes_para_adjuntar/Muestra_para_Claude/) (el PDF y 10 XML representativos); los 71 XML se cargan después en la aplicación ya construida.
@@ -36,6 +53,6 @@ Alternativas para construir:
 
 4. Ejecuta el [Prompt 02](prompts/02-claude-pruebas.md) en Claude, en la conversación de construcción o en una nueva. Adjunta la aplicación construida (de preferencia en un .zip), el PDF y los paquetes `Caso_Principal.zip`, `Caso_Alternativo.zip` y `Casos_Invalidos.zip` de [`Paquetes_para_adjuntar`](laboratorio/Paquetes_para_adjuntar/). Si Claude no puede ejecutar código para descomprimirlos, corre las pruebas localmente y pásale los resultados.
 5. En ChatGPT, inicia una conversación nueva con análisis de datos activado y ejecuta el [Prompt 03](prompts/03-chatgpt-auditoria-fuentes.md). Adjunta únicamente el PDF y `Caso_Principal.zip`. Es una auditoría ciega: no adjuntes la aplicación, los resultados de Claude ni cifras de referencia.
-6. Cuando ChatGPT haya entregado sus resultados, ejecuta en esa misma conversación el [Prompt 04](prompts/04-chatgpt-auditoria-aplicacion.md). Adjunta la carpeta completa de la aplicación y su exportación a Excel o su documentación. Si la aplicación trae una carpeta `pruebas/` con valores esperados, elimínala antes.
+6. Cuando ChatGPT haya entregado sus resultados, ejecuta en esa misma conversación el [Prompt 04](prompts/04-chatgpt-auditoria-aplicacion.md). Adjunta la carpeta completa de la aplicación y su exportación a Excel o su documentación. Si la aplicación trae una carpeta `pruebas/` con valores esperados, exclúyela de una copia destinada a la auditoría; conserva el original.
 7. Evalúa los hallazgos. El [Prompt 05](prompts/05-claude-correccion.md) es opcional: adjunta la aplicación, el dictamen y los hallazgos de ChatGPT, la matriz de pruebas del Prompt 02, el PDF y las carpetas de casos. Una versión corregida requiere una nueva auditoría.
 8. Compara tus resultados con [VALIDACION.md](VALIDACION.md) y con el [conciliador de respaldo](conciliador-respaldo/).

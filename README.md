@@ -2,50 +2,38 @@
 
 **Problemas reales. Soluciones en vivo.**
 
-Biblioteca pública de prácticas de [Fiscalistas.AI](https://fiscalistas.ai/). Construimos herramientas con inteligencia artificial para problemas contables y fiscales de México y verificamos sus resultados.
+Biblioteca pública de laboratorios de [Fiscalistas.AI](https://fiscalistas.ai/) para contadores y fiscalistas de México.
 
 **Claude construye. ChatGPT verifica. El contador decide.**
 
-## Episodios
+## Catálogo de prácticas
 
-| Episodio | Práctica | Materiales | Video |
+| Episodio | Capacidad | Materiales | Video |
 |---|---|---|---|
-| 01 · 18 nov 2026 | De Excel a dashboard con IA | [Abrir práctica](episodios/01-dashboard/) | [Ver transmisión](https://www.youtube.com/live/44lfNpzv--E) |
-| 02 · 25 nov 2026 | Dashboard reutilizable | [Abrir práctica](episodios/02-dashboard-reutilizable/) | [Ver transmisión](https://youtube.com/live/XhJnVCZx3W8) |
-| 03 · 2 dic 2026 | Conciliador de CFDI y pagos | [Abrir práctica](episodios/03-conciliador-cfdi/) | Por anunciar |
-| 04 · 9 dic 2026 | Analizador de XML de nómina | Se publicarán después del episodio | Por anunciar |
+| 01 · 18 nov 2026 | Visualizar: de Excel a dashboard | [Práctica](episodios/01-dashboard/) | [Transmisión](https://www.youtube.com/live/44lfNpzv--E) |
+| 02 · 25 nov 2026 | Reutilizar: dashboard con nuevas cargas | [Práctica](episodios/02-dashboard-reutilizable/) | [Transmisión](https://youtube.com/live/XhJnVCZx3W8) |
+| 03 · 2 dic 2026 | Conciliar: CFDI y bancos desde XML y PDF | [Práctica](episodios/03-conciliador-cfdi/) | Grabación corregida pendiente |
+| 04 · 9 dic 2026 | Analizar: XML de nómina | Próximamente | Por anunciar |
 
-Las fechas futuras son tentativas hasta confirmarse los eventos. Los materiales de episodios futuros se publicarán después de revisarlos.
+Fechas futuras sujetas a confirmación. Los materiales se publican después de revisarlos.
 
-## Cómo empezar
+## Empieza aquí
 
-1. Abre la carpeta del episodio y lee su `README.md`.
-2. Descarga el [Excel de práctica del episodio 01](episodios/01-dashboard/movimientos.xlsx).
-3. Copia los [prompts del episodio 01](episodios/01-dashboard/prompts/) en Claude o ChatGPT según corresponda.
-4. Consulta [VALIDACION.md](episodios/01-dashboard/VALIDACION.md) para conocer resultados de referencia, pruebas y limitaciones.
-5. Explora el [dashboard de ejemplo](episodios/01-dashboard/dashboard-ejemplo.html) como resultado de la sesión en vivo.
+- [Guía para principiantes](recursos/como-empezar.md)
+- [Metodología de construcción y auditoría](recursos/metodologia.md)
+- [Descargas del episodio 03](episodios/03-conciliador-cfdi/#descargas)
+- [Descargar todo el repositorio](https://github.com/fiscalistas-ai/manos-a-la-ia/archive/refs/heads/main.zip)
 
-Consulta la [guía de inicio](recursos/como-empezar.md).
+Elige un episodio. Descarga sus fuentes, construye con los prompts, verifica en una conversación independiente y consulta las respuestas de referencia **solo al final**.
 
-## Materiales publicados del episodio 01
+## Alcance y privacidad
 
-- [Excel de práctica · movimientos.xlsx](episodios/01-dashboard/movimientos.xlsx)
-- [Dashboard de ejemplo · dashboard-ejemplo.html](episodios/01-dashboard/dashboard-ejemplo.html)
-- [Prompts](episodios/01-dashboard/prompts/)
-- [Documentación y guía del episodio](episodios/01-dashboard/)
+Datos ficticios. Los resultados no sustituyen el criterio profesional, auditorías ni validación oficial del SAT. No publicamos datos de clientes, cédulas privadas de preparación ni código propietario de productos comerciales.
 
-**Nota:** el HTML corresponde a la versión final de la sesión en vivo, confirmada por el presentador.
+## Comunidad
 
-## Alcance
-
-Los datos son ficticios. Los resultados de IA requieren verificación profesional y no sustituyen auditorías, criterios fiscales, validación oficial del SAT ni asesoría profesional. No publicamos datos de clientes, controles privados de preparación ni código propietario de productos comerciales.
-
-## Enlaces
-
-- [Canal de YouTube](https://www.youtube.com/@fiscalistasai)
-- [Fiscalistas.AI](https://fiscalistas.ai/)
-- [Comunidad](https://fiscalistas.ai/#entrar)
+[YouTube](https://www.youtube.com/@fiscalistasai) · [Fiscalistas.AI](https://fiscalistas.ai/) · [Comunidad](https://fiscalistas.ai/#entrar)
 
 ## Licencia
 
-Pendiente de definición. Este repositorio no incluye todavía una licencia abierta para redistribuir o comercializar los materiales.
+Pendiente de definición. No se concede todavía una licencia abierta para redistribuir o comercializar los materiales. Las dependencias de terceros conservan sus propias licencias.
