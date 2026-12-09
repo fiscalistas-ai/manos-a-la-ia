@@ -2,7 +2,7 @@
 
 2 de diciembre de 2026 · Manos a la IA · Fiscalistas.AI
 
-**Video:** [Automatización Contable: Cruza Bancos y CFDI en un solo clic · Manos a la IA 03](https://www.youtube.com/watch?v=k7be1WfqVa4). Grabación con audio corregido; sustituye a la transmisión original que presentó problemas de audio.
+**Video:** [Transmisión](https://www.youtube.com/watch?v=k7be1WfqVa4).
 
 Construye tu propio conciliador local: lee los XML de CFDI 4.0 (ingreso PUE y PPD, y pagos con Complemento de Recepción de Pagos 2.0) y el estado de cuenta bancario original en PDF, sin pasar nada a Excel.
 
@@ -20,7 +20,7 @@ Construye tu propio conciliador local: lee los XML de CFDI 4.0 (ingreso PUE y PP
 | Kit completo, con respuestas de referencia separadas | [E03_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Kit_Completo.zip) |
 | Huellas SHA-256 de los cuatro ZIP | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/SHA256SUMS.txt) |
 
-Todos extraen la carpeta `E03/`. En el kit, consulta `respuestas-referencia/VALIDACION.md` **solo al terminar** la auditoría. No adjuntes el kit completo ni la aplicación de respaldo al Prompt 03: usa únicamente el PDF y `Caso_Principal.zip` del laboratorio. [Ver la grabación con audio corregido](https://www.youtube.com/watch?v=k7be1WfqVa4).
+Todos extraen la carpeta `E03/`. En el kit, consulta `respuestas-referencia/VALIDACION.md` **solo al terminar** la auditoría. No adjuntes el kit completo ni la aplicación de respaldo al Prompt 03: usa únicamente el PDF y `Caso_Principal.zip` del laboratorio. [Transmisión](https://www.youtube.com/watch?v=k7be1WfqVa4).
 
 ### Archivos individuales para adjuntar
 

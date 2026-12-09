@@ -12,7 +12,7 @@ Biblioteca pública de laboratorios de [Fiscalistas.AI](https://fiscalistas.ai/)
 |---|---|---|---|
 | 01 · 18 nov 2026 | Visualizar: de Excel a dashboard | [Práctica](episodios/01-dashboard/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) | [Transmisión](https://www.youtube.com/live/44lfNpzv--E) |
 | 02 · 25 nov 2026 | Reutilizar: dashboard con nuevas cargas | [Práctica](episodios/02-dashboard-reutilizable/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) | [Transmisión](https://youtube.com/live/XhJnVCZx3W8) |
-| 03 · 2 dic 2026 | Conciliar: CFDI y bancos desde XML y PDF | [Práctica](episodios/03-conciliador-cfdi/) | [Grabación con audio corregido](https://www.youtube.com/watch?v=k7be1WfqVa4) |
+| 03 · 2 dic 2026 | Conciliar: CFDI y bancos desde XML y PDF | [Práctica](episodios/03-conciliador-cfdi/) | [Transmisión](https://www.youtube.com/watch?v=k7be1WfqVa4) |
 | 04 · 9 dic 2026 | Analizar: XML de nómina | Próximamente | Por anunciar |
 
 Fechas futuras sujetas a confirmación. Los materiales se publican después de revisarlos.
@@ -70,7 +70,7 @@ El HTML de E02 es la versión v4 de la sesión en vivo y se conserva intacto. El
 | Kit completo, con referencias separadas para consultar al final | [E03_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Kit_Completo.zip) |
 | Huellas SHA-256 de los cuatro ZIP | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/SHA256SUMS.txt) |
 
-Extrae todo el paquete. Para la auditoría independiente del Prompt 03 adjunta únicamente el PDF y `Caso_Principal.zip` del laboratorio; no adjuntes el kit completo, la aplicación ni `respuestas-referencia/`. La aplicación de respaldo no es la construida en vivo. [Ver el episodio 03 con audio corregido](https://www.youtube.com/watch?v=k7be1WfqVa4).
+Extrae todo el paquete. Para la auditoría independiente del Prompt 03 adjunta únicamente el PDF y `Caso_Principal.zip` del laboratorio; no adjuntes el kit completo, la aplicación ni `respuestas-referencia/`. La aplicación de respaldo no es la construida en vivo. [Transmisión](https://www.youtube.com/watch?v=k7be1WfqVa4).
 
 [Procedimiento para publicar futuros episodios](docs/PUBLICAR_EPISODIOS.md).
 
