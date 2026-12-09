@@ -30,4 +30,6 @@ Procesamiento local; CSP `default-src 'none'; connect-src 'none'`; rechazo de `D
 La versión 3.11.174 de PDF.js es la última con build UMD compatible con `file://`; su vulnerabilidad conocida (CVE-2024-4367, ejecución vía fuentes) se mitiga con `isEvalSupported:false` y CSP sin `unsafe-eval`.
 
 ## Limitaciones
-Datos sintéticos, sin validez fiscal; no valida XSD, certificados, sellos ni timbrado; solo MXN; solo retiros SPEI del formato PalNorte; pruebas ejecutadas en Chromium/Linux (inicio en Windows real pendiente de ensayo); no sustituye el juicio del fiscalista.
+Datos sintéticos, sin validez fiscal; no valida XSD, certificados, sellos ni timbrado; solo MXN; solo retiros SPEI del formato PalNorte; no sustituye el juicio del fiscalista.
+
+Además de las pruebas previas en Chromium/Linux, el 7 de diciembre de 2026 se probó la apertura de la aplicación como archivo local en Chrome sobre Windows, sin errores de consola ni solicitudes de red, según [VALIDACION.md](../VALIDACION.md). Sigue pendiente probar el inicio con doble clic en `INICIAR_WINDOWS.bat`; Edge y Firefox tampoco se han probado. Esta aclaración documenta la prueba ya registrada; no implica una nueva ejecución ni una auditoría independiente.

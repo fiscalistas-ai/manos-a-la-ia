@@ -114,6 +114,17 @@ Se trabajó en una clonación nueva, `work/release-e0102-repo`, sin actualizar n
 
 `VERIFICACION_PUBLICA.json` y los informes de integridad originales documentan la publicación inicial; `VERIFICACION_ACTUALIZACION_EDITORIAL.json` documenta esta actualización posterior.
 
+## Aclaración de las pruebas en Windows · 9 de diciembre de 2026
+
+Se actualizó únicamente el apartado «Limitaciones» del [README del conciliador de respaldo](../episodios/03-conciliador-cfdi/conciliador-respaldo/README.md) para distinguir dos formas de inicio:
+
+- **Apertura local en Chrome sobre Windows:** probada el 7 de diciembre de 2026, sin errores de consola ni solicitudes de red, conforme a la evidencia ya registrada en [VALIDACION.md](../episodios/03-conciliador-cfdi/VALIDACION.md).
+- **Inicio con doble clic en `INICIAR_WINDOWS.bat`:** pendiente de prueba. Edge y Firefox tampoco se han probado.
+
+La aclaración conserva las pruebas previas en Chromium/Linux y no afirma una nueva ejecución ni una auditoría independiente. Solo se editaron el README del respaldo y este informe. No se regeneraron paquetes ni se modificaron notas de Release, etiquetas o archivos de hashes. Las copias del README incluidas en los ZIP conservan la redacción original de la publicación.
+
+Las tablas de archivos, tamaños y SHA-256 de este informe permanecen intactas. Las comprobaciones de conservación de fuentes de las secciones anteriores corresponden a sus respectivas etapas históricas; esta edición documental del README del respaldo es una excepción posterior expresamente autorizada y no modifica el código de la aplicación ni los datos de práctica.
+
 ## Auditoría independiente y límites
 
 E01, Prompt 3: adjuntar únicamente el Excel de práctica. E02, Prompt 3: adjuntar únicamente los dos Excel válidos. E03, Prompt 03: adjuntar únicamente el PDF y Caso_Principal.zip. Usar conversaciones nuevas y consultar las respuestas solo al terminar. No adjuntar kits completos ni aplicaciones a la etapa de auditoría ciega.
