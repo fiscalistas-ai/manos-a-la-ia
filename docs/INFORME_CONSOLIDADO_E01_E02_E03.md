@@ -125,6 +125,12 @@ La aclaración conserva las pruebas previas en Chromium/Linux y no afirma una nu
 
 Las tablas de archivos, tamaños y SHA-256 de este informe permanecen intactas. Las comprobaciones de conservación de fuentes de las secciones anteriores corresponden a sus respectivas etapas históricas; esta edición documental del README del respaldo es una excepción posterior expresamente autorizada y no modifica el código de la aplicación ni los datos de práctica.
 
+### Alineación del documento de alcance
+
+Posteriormente se aplicó la misma aclaración al apartado «Limitaciones de la aplicación de respaldo» de [ALCANCE_Y_LIMITACIONES.md](../episodios/03-conciliador-cfdi/ALCANCE_Y_LIMITACIONES.md). Este documento, el README del respaldo y `VALIDACION.md` distinguen de forma consistente la apertura local en Chrome sobre Windows ya probada del inicio mediante `INICIAR_WINDOWS.bat` todavía pendiente; Edge y Firefox siguen sin probarse.
+
+Esta última edición afecta únicamente al documento de alcance y a este informe. Se conserva la condición de versión de respaldo y la auditoría externa pendiente. No se modifican el código, los datos de práctica, las licencias, las notas de los tres Releases, los paquetes, las etiquetas ni sus hashes. Los documentos incluidos en los ZIP y en las etiquetas conservan la versión histórica de su publicación.
+
 ## Auditoría independiente y límites
 
 E01, Prompt 3: adjuntar únicamente el Excel de práctica. E02, Prompt 3: adjuntar únicamente los dos Excel válidos. E03, Prompt 03: adjuntar únicamente el PDF y Caso_Principal.zip. Usar conversaciones nuevas y consultar las respuestas solo al terminar. No adjuntar kits completos ni aplicaciones a la etapa de auditoría ciega.
