@@ -74,6 +74,8 @@ Extrae todo el paquete. Para la auditoría independiente del Prompt 03 adjunta �
 
 [Procedimiento para publicar futuros episodios](docs/PUBLICAR_EPISODIOS.md).
 
+[Informe consolidado de los episodios 01, 02 y 03](docs/INFORME_CONSOLIDADO_E01_E02_E03.md): archivos publicados, hashes, commits y pruebas de distribución.
+
 ## Alcance y privacidad
 
 Datos ficticios. Los resultados no sustituyen el criterio profesional, auditorías ni validación oficial del SAT. No publicamos datos de clientes, cédulas privadas de preparación ni código propietario de productos comerciales.
