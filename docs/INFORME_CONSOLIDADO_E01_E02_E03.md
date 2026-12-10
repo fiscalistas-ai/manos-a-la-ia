@@ -1,14 +1,15 @@
-# Informe consolidado de publicación — Manos a la IA 01, 02 y 03
+# Informe consolidado de publicación — Manos a la IA 01, 02, 03 y 04
 
 ## Publicaciones
 
 | Episodio | Release | Estado | Commit de la etiqueta |
 |---|---|---|---|
-| 01 | [Dashboard ejecutivo con IA](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) | Publicado en esta ejecución | `fe4894200699170ec363cafcf0118aefcc886e66` |
-| 02 | [Dashboard reutilizable con IA](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) | Publicado en esta ejecución | `fe4894200699170ec363cafcf0118aefcc886e66` |
+| 01 | [Dashboard ejecutivo con IA](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) | Publicado | `fe4894200699170ec363cafcf0118aefcc886e66` |
+| 02 | [Dashboard reutilizable con IA](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) | Publicado | `fe4894200699170ec363cafcf0118aefcc886e66` |
 | 03 | [Manos a la IA #03 — Conciliador CFDI y bancos](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e03-v1.0.0) | Notas y README actualizados; adjuntos intactos | `2fd00b3b79c944186718d925fc2c625a31aa6e4e` |
+| 04 | [Manos a la IA #04 — NominAudit: CFDI de nómina y aguinaldo](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e04-v1.0.0) | Publicado; cinco adjuntos verificados | `6da1f04626d124f53f963a0b6ee916f473f04c77` |
 
-Antes de crear E01/E02, se comprobaron Releases y etiquetas remotas: solo existía E03. Cada publicación nueva se creó como borrador, se verificaron sus cinco adjuntos y se publicó sin sobrescribir nada. E03 sigue siendo el Release marcado como más reciente; E01 y E02 se publicaron con `--latest=false`.
+Antes de crear E01/E02, se comprobaron Releases y etiquetas remotas: solo existía E03. Cada publicación nueva se creó como borrador, se verificaron sus cinco adjuntos y se publicó sin sobrescribir nada. En esa etapa E03 se mantuvo como Release más reciente; E01 y E02 se publicaron con `--latest=false`. Tras publicar E04, `e04-v1.0.0` pasó a ser la entrega más reciente, sin modificar las notas, paquetes, etiquetas ni hashes de E01–E03.
 
 ## Episodio 01 — distribución e integridad
 
@@ -56,9 +57,48 @@ Los cinco adjuntos se descargaron de nuevo y coinciden byte por byte con los pub
 | [E03_Prompts.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/E03_Prompts.zip) | 25,937 | `0ad3b21c9d4beed4a180c64acda298bce9b1a88a153d817b974c9cdb1ed3274f` |
 | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e03-v1.0.0/SHA256SUMS.txt) | 354 | `068859a1e551d4df0a0719936d057178132759ea1459fde5c0e020e4c40fdb70` |
 
+## Episodio 04 — NominAudit: distribución e integridad
+
+**Video:** [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk) · Sesión del 9 de diciembre de 2026.
+
+Las fuentes finales corresponden a los kits internos v4; su primera distribución GitHub es `e04-v1.0.0`. Laboratorio: 250 XML sintéticos principales para 100 trabajadores y cuatro negativos separados. Prompts: cinco archivos originales, incluida la especificación histórica `00`, sobre la que prevalecen las correcciones de `01`. Aplicación: HTML original NominAudit suministrado como **versión de respaldo**, sin acreditar que sea el archivo generado durante el directo. Kit: laboratorio, prompts, respaldo, presentación original de 15 diapositivas y referencias públicas separadas. Todos extraen `E04/`.
+
+El lote principal v4 incluye alteraciones técnicas deliberadas y no representa un conjunto aprobado. Para el cálculo ciego del Prompt 02 adjuntar únicamente `laboratorio/XML/`, sin kit completo, HTML, presentación, resultados de Claude ni referencias. Probar los negativos por separado.
+
+| Archivo publicado | Bytes | SHA-256 |
+|---|---:|---|
+| [E04_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e04-v1.0.0/E04_Kit_Completo.zip) | 445,695 | `d3f374577767e47921fcfa68733d682f0ef974e535f9c216d469a1dbbe5d2b35` |
+| [E04_Laboratorio.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e04-v1.0.0/E04_Laboratorio.zip) | 375,389 | `5a1380447b042c1d67901af8dc81dfe8c7a400b919d57bc4842e78a4a3132fdc` |
+| [E04_NominAudit_Respaldo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e04-v1.0.0/E04_NominAudit_Respaldo.zip) | 26,570 | `e1c64582de3685bb0b8137ef514535e8c2146158c8ffe3a48fecfcf50831d837` |
+| [E04_Prompts.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e04-v1.0.0/E04_Prompts.zip) | 10,146 | `64df6f04cb22111a1a7f5e78149d5efc958f59584e4ea8c42490612f7ace5183` |
+| [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e04-v1.0.0/SHA256SUMS.txt) | 349 | `a544ff81b20ec015d9c6a37f3c1a803aa3d7e74929796261cab4f2c56020a23d` |
+
+### Selección pública y conservación de E04
+
+Los dos ZIP suministrados comparten 266 archivos idénticos. Se publicaron 263 fuentes originales sin modificar sus bytes: 250 XML principales, cuatro negativos, LEEME del laboratorio, cinco prompts, HTML, presentación y actualización original de versiones. Se excluyeron los 11 archivos exclusivos del operativo —controles privados y QA— y tres documentos compartidos de conducción, guion y promoción. Se añadieron instrucciones y limitaciones públicas, sin publicar controles ni respuestas privadas del presentador.
+
+Las referencias públicas permanecen en `referencias/`, fuera de los paquetes de laboratorio y prompts. No contienen controles privados; su consulta no sustituye el cálculo independiente. No se subieron completos los ZIP originales recibidos.
+
+| Comprobación de publicación de E04 | Resultado |
+|---|---|
+| Fuentes | 263 archivos seleccionados idénticos a los originales, también verificados en el commit |
+| Episodios previos | 166 archivos de E01–E03 idénticos al commit inicial `1af8afca014bce257e20322d5e25626ad8c0a88a` |
+| Integridad | CRC, entradas únicas y hashes por entrada correctos antes de publicar y tras descargar |
+| Descarga pública | Cinco adjuntos HTTP 200, idénticos a los locales, a SHA256SUMS y a los digests de GitHub |
+| Enlaces | 36 URL HTTP 200 y 19 referencias locales existentes en la revisión de publicación de E04 |
+| Transmisión | Título y canal Fiscalistas.AI comprobados mediante YouTube oEmbed |
+| Conservación | E01–E03 conservaron sus notas, 15 adjuntos, etiquetas y hashes |
+| Licencias | Texto de licencia principal y fuentes conservados; no se concede una licencia abierta nueva |
+
+Estas comprobaciones corresponden a la publicación de E04, no a una nueva ejecución funcional del HTML ni a una auditoría fiscal. No se verificaron normativa, catálogos, XSD, timbrado, estatus SAT, generalidad o cobertura anual. Los parámetros fiscales son los del ejercicio suministrado; los dictámenes y evidencias QA privados no se publican ni se transfieren a otras versiones.
+
+Commit de materiales y etiqueta E04: [`6da1f04626d124f53f963a0b6ee916f473f04c77`](https://github.com/fiscalistas-ai/manos-a-la-ia/commit/6da1f04626d124f53f963a0b6ee916f473f04c77). Publicación del informe específico y su enlace: [`81d1461b5e4e1124ff9a40421595db11c554bbea`](https://github.com/fiscalistas-ai/manos-a-la-ia/commit/81d1461b5e4e1124ff9a40421595db11c554bbea).
+
+[Informe específico de E04](INFORME_PUBLICACION_E04.md) · [Guía del episodio](../episodios/04-nomina-nominaudit/README.md).
+
 Cada `SHA256SUMS.txt` contiene las huellas de sus cuatro ZIP. Sus propias huellas también aparecen en este informe como evidencia adicional.
 
-## Fuentes protegidas y licencias
+## Fuentes protegidas y licencias de la publicación inicial E01–E03
 
 Base de la publicación inicial de E01/E02: `2fd00b3b79c944186718d925fc2c625a31aa6e4e`. Se compararon 164 archivos protegidos de `episodios/` contra esa base: ningún cambio. Solo se excluyeron de esa comparación los README de E01 y E02, cuya actualización estaba autorizada. Se conservaron Excel, HTML, prompts, validaciones, XML, PDF, dependencias y licencias. Los archivos Excel anidados pasaron CRC; no contienen macros ni vínculos externos de libro.
 
@@ -73,7 +113,7 @@ Se trabajó en una clonación nueva, `work/release-e0102-repo`, sin actualizar n
 
 [Procedimiento reutilizable actualizado](https://github.com/fiscalistas-ai/manos-a-la-ia/blob/fe4894200699170ec363cafcf0118aefcc886e66/docs/PUBLICAR_EPISODIOS.md) · [Empaquetador E01/E02](https://github.com/fiscalistas-ai/manos-a-la-ia/blob/fe4894200699170ec363cafcf0118aefcc886e66/scripts/empaquetar-dashboards.py).
 
-## Pruebas ejecutadas en la publicación inicial
+## Pruebas ejecutadas en la publicación inicial E01–E03
 
 | Comprobación | Resultado |
 |---|---|
@@ -89,7 +129,7 @@ Se trabajó en una clonación nueva, `work/release-e0102-repo`, sin actualizar n
 | Enlaces internos de paquetes | Todos los destinos relativos de los Markdown resuelven dentro de su ZIP |
 | Separación de referencias | Laboratorios sin HTML ni validaciones; respuestas únicamente en carpeta separada de los kits |
 | Fuentes protegidas | 164/164 archivos idénticos a la base de esta ejecución; aplicaciones originales y licencias intactas |
-| E03 | Metadatos y adjuntos estables sin cambios; sigue como Release más reciente |
+| E03 | En esa etapa, metadatos y adjuntos estables sin cambios; se mantuvo como Release más reciente |
 | Diff y checkout | Solo los cinco archivos autorizados de documentación/herramientas en el commit; diff --check correcto y checkout limpio |
 
 ## Actualización editorial posterior de E03
@@ -133,7 +173,7 @@ Esta última edición afecta únicamente al documento de alcance y a este inform
 
 ## Auditoría independiente y límites
 
-E01, Prompt 3: adjuntar únicamente el Excel de práctica. E02, Prompt 3: adjuntar únicamente los dos Excel válidos. E03, Prompt 03: adjuntar únicamente el PDF y Caso_Principal.zip. Usar conversaciones nuevas y consultar las respuestas solo al terminar. No adjuntar kits completos ni aplicaciones a la etapa de auditoría ciega.
+E01, Prompt 3: adjuntar únicamente el Excel de práctica. E02, Prompt 3: adjuntar únicamente los dos Excel válidos. E03, Prompt 03: adjuntar únicamente el PDF y Caso_Principal.zip. E04, Prompt 02: adjuntar únicamente los 250 XML principales de laboratorio/XML/, sin negativos en esa carga. Usar conversaciones nuevas y consultar las respuestas solo al terminar. No adjuntar kits completos ni aplicaciones a la etapa de auditoría ciega.
 
 Esta ejecución verifica publicación, distribución, integridad y conservación de fuentes. No ejecuta nuevas pruebas funcionales de los dashboards ni una auditoría fiscal. HTTP 200 acredita disponibilidad del enlace, no evalúa el contenido de los videos. Las limitaciones originales de las aplicaciones siguen vigentes.
 
@@ -143,3 +183,9 @@ Esta ejecución verifica publicación, distribución, integridad y conservación
 - `INTEGRIDAD_E01.json`, `INTEGRIDAD_E02.json`, `INTEGRIDAD_E03.json`: pruebas de paquetes descargados y conservación de fuentes.
 - `SHA256SUMS_CONSOLIDADO.txt`: huellas de los quince adjuntos, con rutas de los directorios locales de salida.
 - Los manifiestos detallados se conservan junto a los paquetes de cada episodio. Ninguno de estos archivos complementarios se agregó al Release E03 ni a los cinco adjuntos de cada Release.
+
+## Incorporación de E04 al consolidado
+
+Se incorporaron el Release, video, inventario, cinco adjuntos, hashes, commits, exclusiones y comprobaciones de E04. Las quince filas originales de hashes de E01–E03 se conservaron íntegramente y se añadieron las cinco de E04. El informe ahora reúne cuatro Releases y veinte adjuntos. Los resultados históricos de cada publicación permanecen identificados por etapa; no se presentan como un nuevo ensayo funcional.
+
+Esta actualización documental mantiene la URL del informe y su enlace desde el README principal. No regenera ni modifica paquetes, notas de Release, etiquetas o archivos SHA256SUMS. La evidencia local de E04 se conserva junto a sus paquetes: `FUENTES_IMPORTADAS.json`, `MANIFIESTO.json`, `VERIFICACION_PREVIA.json`, `VERIFICACION_PUBLICA.json` y `VERIFICACION_DESCARGAS.json`.

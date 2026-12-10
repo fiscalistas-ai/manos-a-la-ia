@@ -69,4 +69,4 @@ La inspección de privacidad no es una garantía absoluta de ausencia de informa
 
 Se conservan localmente `FUENTES_IMPORTADAS.json`, `MANIFIESTO.json`, `VERIFICACION_PREVIA.json`, `VERIFICACION_PUBLICA.json` y `VERIFICACION_DESCARGAS.json`. No contienen las filas ni los resultados de los controles privados. Los contadores de descarga de GitHub pueden aumentar al comprobar disponibilidad.
 
-[Guía del episodio](../episodios/04-nomina-nominaudit/README.md) · [Procedimiento reutilizable](PUBLICAR_EPISODIOS.md) · [Informe histórico E01–E03](INFORME_CONSOLIDADO_E01_E02_E03.md).
+[Guía del episodio](../episodios/04-nomina-nominaudit/README.md) · [Procedimiento reutilizable](PUBLICAR_EPISODIOS.md) · [Informe consolidado E01–E04](INFORME_CONSOLIDADO_E01_E02_E03.md).
