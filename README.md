@@ -90,6 +90,8 @@ Extrae todo el paquete. Para la auditoría independiente del Prompt 03 adjunta �
 
 Para el cálculo ciego del Prompt 02 de E04, usa únicamente los 250 XML principales; no adjuntes el kit completo, la aplicación, la presentación ni referencias. Los negativos se prueban por separado. El HTML se identifica como respaldo y se conserva intacto. [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk).
 
+[Informe de publicación del episodio 04](docs/INFORME_PUBLICACION_E04.md): fuentes seleccionadas, exclusiones, hashes y pruebas realizadas.
+
 ## Alcance y privacidad
 
 Datos ficticios. Los resultados no sustituyen el criterio profesional, auditorías ni validación oficial del SAT. No publicamos datos de clientes, cédulas privadas de preparación ni código propietario de productos comerciales.
