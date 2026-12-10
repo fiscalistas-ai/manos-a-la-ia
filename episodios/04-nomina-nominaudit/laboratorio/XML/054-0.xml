@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- SIMULACION EDUCATIVA. NO TIMBRADO. SIN VALIDEZ FISCAL. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:nomina12="http://www.sat.gob.mx/nomina12" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="4.0" Serie="LAB" Folio="054-0" Fecha="2026-11-30T12:00:00" Moneda="MXN" TipoDeComprobante="N" Exportacion="01" MetodoPago="PUE" LugarExpedicion="64000" SubTotal="11400.00" Descuento="1140.00" Total="10260.00" Sello="U0lNVUxBQ0lPTiBFRFVDQVRJVkEgU0lOIFZBTElERVogRklTQ0FM" Certificado="U0lNVUxBQ0lPTiBFRFVDQVRJVkEgU0lOIFZBTElERVogRklTQ0FM" NoCertificado="00000000000000000000" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/nomina12 http://www.sat.gob.mx/sitio_internet/cfd/nomina/nomina12.xsd">
+  <cfdi:Emisor Rfc="DEM010101AB1" Nombre="EMPRESA FICTICIA LABORATORIO" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="DEMO000101054" Nombre="TRABAJADOR FICTICIO 054" RegimenFiscalReceptor="605" UsoCFDI="CN01" DomicilioFiscalReceptor="64000"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="84111505" ClaveUnidad="ACT" Cantidad="1" Descripcion="Pago de nómina" ValorUnitario="11400.00" Importe="11400.00" Descuento="1140.00" ObjetoImp="01"/>
+  </cfdi:Conceptos>
+  <cfdi:Complemento>
+    <nomina12:Nomina Version="1.2" TipoNomina="O" FechaPago="2026-11-30" FechaInicialPago="2026-11-16" FechaFinalPago="2026-11-30" NumDiasPagados="15.000" TotalPercepciones="11400.00" TotalDeducciones="1140.00" TotalOtrosPagos="0.00">
+      <nomina12:Emisor RegistroPatronal="Z0000000000"/>
+      <nomina12:Receptor Curp="DEMO000101HNEXXX45" TipoContrato="01" TipoRegimen="02" NumEmpleado="E054" PeriodicidadPago="04" ClaveEntFed="NLE" SalarioBaseCotApor="500.00" SalarioDiarioIntegrado="500.00" NumSeguridadSocial="00000000054" FechaInicioRelLaboral="2024-01-01" Antigüedad="P152W" Sindicalizado="No" TipoJornada="01" Departamento="Administracion" Puesto="Puesto ficticio" RiesgoPuesto="1" Banco="072" CuentaBancaria="00000000054"/>
+      <nomina12:Percepciones TotalSueldos="11400.00" TotalGravado="11400.00" TotalExento="0.00">
+        <nomina12:Percepcion TipoPercepcion="001" Clave="SUE" Concepto="Sueldo" ImporteGravado="11400.00" ImporteExento="0.00"/>
+      </nomina12:Percepciones>
+      <nomina12:Deducciones TotalImpuestosRetenidos="1040.00" TotalOtrasDeducciones="100.00">
+        <nomina12:Deduccion TipoDeduccion="002" Clave="ISR" Concepto="ISR simulado" Importe="1040.00"/>
+      <nomina12:Deduccion TipoDeduccion="001" Clave="SS" Concepto="Seguridad social simulada" Importe="100.00"/></nomina12:Deducciones>
+    <nomina12:OtrosPagos><nomina12:OtroPago TipoOtroPago="002" Clave="SUB" Concepto="Subsidio para el empleo simulado" Importe="0.00"><nomina12:SubsidioAlEmpleo SubsidioCausado="0.00"/></nomina12:OtroPago></nomina12:OtrosPagos></nomina12:Nomina>
+  <tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" Version="1.1" UUID="05C22E0C-0953-5A92-B4D2-E0F42268C160" FechaTimbrado="2026-11-30T12:05:00" RfcProvCertif="AAA010101AAA" SelloCFD="U0lNVUxBQ0lPTiBFRFVDQVRJVkEgU0lOIFZBTElERVogRklTQ0FM" NoCertificadoSAT="00000000000000000000" SelloSAT="U0lNVUxBQ0lPTiBFRFVDQVRJVkEgU0lOIFZBTElERVogRklTQ0FM" xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd"/></cfdi:Complemento>
+</cfdi:Comprobante>

@@ -13,7 +13,7 @@ Biblioteca pública de laboratorios de [Fiscalistas.AI](https://fiscalistas.ai/)
 | 01 · 18 nov 2026 | Visualizar: de Excel a dashboard | [Práctica](episodios/01-dashboard/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) | [Transmisión](https://www.youtube.com/live/44lfNpzv--E) |
 | 02 · 25 nov 2026 | Reutilizar: dashboard con nuevas cargas | [Práctica](episodios/02-dashboard-reutilizable/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) | [Transmisión](https://youtube.com/live/XhJnVCZx3W8) |
 | 03 · 2 dic 2026 | Conciliar: CFDI y bancos desde XML y PDF | [Práctica](episodios/03-conciliador-cfdi/) | [Transmisión](https://www.youtube.com/watch?v=k7be1WfqVa4) |
-| 04 · 9 dic 2026 | Analizar: XML de nómina | Próximamente | Por anunciar |
+| 04 · 9 dic 2026 | Analizar: XML de nómina y aguinaldo | [Práctica](episodios/04-nomina-nominaudit/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e04-v1.0.0) | [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk) |
 
 Fechas futuras sujetas a confirmación. Los materiales se publican después de revisarlos.
 
@@ -75,6 +75,20 @@ Extrae todo el paquete. Para la auditoría independiente del Prompt 03 adjunta �
 [Procedimiento para publicar futuros episodios](docs/PUBLICAR_EPISODIOS.md).
 
 [Informe consolidado de los episodios 01, 02 y 03](docs/INFORME_CONSOLIDADO_E01_E02_E03.md): archivos publicados, hashes, commits y pruebas de distribución.
+
+## Descargas del episodio 04 · v1.0.0
+
+[Manos a la IA #04 — NominAudit: CFDI de nómina y aguinaldo](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e04-v1.0.0)
+
+| Paquete | Descarga directa |
+|---|---|
+| 250 XML principales y cuatro negativos, sin respaldo ni referencias | [E04_Laboratorio.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e04-v1.0.0/E04_Laboratorio.zip) |
+| Cinco archivos de prompts originales | [E04_Prompts.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e04-v1.0.0/E04_Prompts.zip) |
+| NominAudit HTML · versión de respaldo | [E04_NominAudit_Respaldo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e04-v1.0.0/E04_NominAudit_Respaldo.zip) |
+| Kit público completo, sin controles privados ni QA reservado | [E04_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e04-v1.0.0/E04_Kit_Completo.zip) |
+| Huellas SHA-256 de los cuatro ZIP | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e04-v1.0.0/SHA256SUMS.txt) |
+
+Para el cálculo ciego del Prompt 02 de E04, usa únicamente los 250 XML principales; no adjuntes el kit completo, la aplicación, la presentación ni referencias. Los negativos se prueban por separado. El HTML se identifica como respaldo y se conserva intacto. [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk).
 
 ## Alcance y privacidad
 

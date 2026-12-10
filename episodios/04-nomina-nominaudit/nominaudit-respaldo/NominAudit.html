@@ -1,0 +1,932 @@
+<!doctype html><html lang=es><meta charset=utf-8><title>NominAudit 2.0</title><style> *{box-sizing:border-box}body{font:14px system-ui,sans-serif;background:#f9f8f5;color:#191b1c;max-width:1240px;margin:40px auto;padding:0 24px}h1{font-size:38px;letter-spacing:-1.8px;margin:8px 0}h2{font-size:19px}header{border-bottom:2px solid #191b1c;padding-bottom:20px}section{padding:18px 0;margin:12px 0;border-bottom:1px solid #d9d9d3}button,input,select{font:inherit;padding:9px 12px;margin:5px;border:1px solid #d4d5cf;border-radius:5px;background:#fff;color:inherit}button{cursor:pointer}button:hover{background:#e5eee8}table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:11px 8px;border-bottom:1px solid #deded8;text-align:left;overflow-wrap:anywhere}th{background:#eeefea;font-weight:600}#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}#kpi div{display:grid;gap:8px;color:#555}b{font-size:23px;color:#075a3c}small{color:#666}.scroll{overflow:auto;max-height:480px}nav{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}nav button.active{background:#075a3c;color:white} .tag{font-size:11px;letter-spacing:2px;color:#666} .notice{background:#efefe8;padding:12px;border-left:3px solid #a28b49}tr.pick{cursor:pointer}tr.pick:hover{background:#e6eee8}#detail{padding:16px;background:#fff;border:1px solid #ddd} .bad{color:#a22}.good{color:#075a3c}footer{font-size:12px;color:#666;text-align:center;padding:24px} [hidden]{display:none!important}</style><header><div class="tag">FISCALISTAS.AI / HERRAMIENTAS</div><h1>NominAudit 2.0</h1><p>Verificador de CFDI de nómina · Auditoría fiscal de aguinaldo 2026 · 100% local</p></header><section>Laboratorio: 30 UMA = $3,519.30 para pagos desde febrero. Enero y pagos mixtos requieren revisión específica. No acredita vigencia SAT, generalidad ni cobertura anual. <input id=f type=file multiple accept=.xml><button id=clear>Limpiar</button><p id=status></p></section><section id=kpi></section><nav><button id="tab1" class="active">Auditoría de aguinaldo</button><button id="tab2">Explorador y controles</button></nav><section id="fiscal"><h2>Diagnóstico por trabajador</h2><input id=q placeholder="RFC o empleado"><select id=filter><option>Todos</option><option>Exceso</option><option>Insuficiente</option><option>Sin diferencia</option><option>Revisar fechas</option></select><button id=export>Exportar CSV</button><div class="scroll"><table id=t></table></div></section><section id="technical" hidden><h2>Explorador de comprobantes</h2><small>45 puntos históricos del motor original + controles adicionales de integridad. No certifican cumplimiento SAT.</small><p><input id="searchDoc" placeholder="RFC, empleado, UUID o archivo"><select id="docStatus"><option>Todos</option><option>Con hallazgos</option><option>Sin hallazgos</option></select></p><div class="scroll"><table id=d></table></div><h2>Detalle del recibo seleccionado</h2><div id="detail">Selecciona un comprobante.</div></section><footer>Herramienta educativa · Sin envío de datos · No acredita vigencia ni autenticidad SAT</footer><script>
+const originalEngine=(()=>{const modules={};{const exports={};const require=(id)=>modules[id];
+"use strict";
+/*
+ * NominAudit — catálogos del SAT embebidos (complemento nómina 1.2).
+ *
+ * Port de los catálogos de `ValidadorFiscal.CATALOGOS` del viejo. En el viejo el
+ * catálogo de percepciones estaba CARGADO PERO NUNCA USADO (código muerto); acá
+ * se conserva para conectarlo a su validación real (PT 47) en F2. Los demás
+ * (contrato/jornada/régimen/riesgo/periodicidad) se usarán en F2 (Grupo A).
+ *
+ * En F1 ninguno se consume todavía (las 9 validaciones no los necesitan); se
+ * dejan listos para no re-teclearlos al entrar a F2.
+ */
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ENTIDADES_MEX = exports.CAT_BANCO = exports.CAT_TIPO_PERCEPCION_VALIDAS = exports.PERCEP_SOLO_EXENTO = exports.PERCEP_SOLO_GRAVADO = exports.esFamiliaSueldo = exports.FAMILIA_JUBILACION = exports.FAMILIA_SEPARACION = exports.CAT_PERIODICIDAD = exports.CAT_CLASE_RIESGO = exports.CAT_TIPO_REGIMEN = exports.CAT_TIPO_JORNADA = exports.CAT_TIPO_CONTRATO = exports.CAT_PERCEPCIONES = void 0;
+exports.CAT_PERCEPCIONES = {
+    '001': { nombre: 'Sueldos, salarios, rayas y jornales', gravado: true, exento: false },
+    '002': { nombre: 'Gratificación anual/aguinaldo', gravado: true, exento: true },
+    '003': { nombre: 'Participación de trabajadores en utilidades', gravado: true, exento: false },
+    '004': { nombre: 'Reembolso de gastos médicos', gravado: false, exento: true },
+    '005': { nombre: 'Fondo de ahorro', gravado: false, exento: true },
+    '006': { nombre: 'Caja de ahorro', gravado: false, exento: true },
+    '009': { nombre: 'Contribuciones a cargo del trabajador pagadas por patrón', gravado: false, exento: true },
+    '010': { nombre: 'Premios por puntualidad', gravado: true, exento: false },
+    '011': { nombre: 'Prima de seguro de vida', gravado: false, exento: true },
+    '012': { nombre: 'Seguro de gastos médicos mayores', gravado: false, exento: true },
+    '013': { nombre: 'Cuotas sindicales pagadas por patrón', gravado: false, exento: true },
+    '014': { nombre: 'Subsidios por incapacidad', gravado: true, exento: true },
+    '015': { nombre: 'Becas', gravado: false, exento: true },
+    '019': { nombre: 'Horas extra', gravado: true, exento: false },
+    '020': { nombre: 'Prima dominical', gravado: true, exento: false },
+    '021': { nombre: 'Prima vacacional', gravado: true, exento: false },
+    '022': { nombre: 'Prima por antigüedad', gravado: true, exento: true },
+    '023': { nombre: 'Pagos por separación', gravado: true, exento: true },
+    '025': { nombre: 'Indemnizaciones', gravado: true, exento: true },
+    '026': { nombre: 'Reembolso por gastos de funeral', gravado: false, exento: true },
+    '027': { nombre: 'Cuotas de seguridad social pagadas por patrón', gravado: false, exento: true },
+    '028': { nombre: 'Comisiones', gravado: true, exento: false },
+    '029': { nombre: 'Vales de despensa', gravado: false, exento: true },
+    '030': { nombre: 'Vales de restaurante', gravado: false, exento: true },
+    '031': { nombre: 'Vales de gasolina', gravado: false, exento: true },
+    '032': { nombre: 'Vales de ropa', gravado: false, exento: true },
+    '033': { nombre: 'Ayuda para renta', gravado: false, exento: true },
+    '034': { nombre: 'Ayuda para artículos escolares', gravado: false, exento: true },
+    '039': { nombre: 'Jubilación', gravado: true, exento: true },
+    '044': { nombre: 'Pensión', gravado: true, exento: true },
+    '099': { nombre: 'Otras percepciones', gravado: true, exento: true },
+};
+// ── Catálogos SAT oficiales (F2/A2) ─────────────────────────────────────────
+// Fuente primaria: docs/nominaudit/catalogos-fuente/catNomina.xls (hojas c_Xxx).
+// Reemplazan los placeholders inventados del port. TODOS llevan la clave de escape
+// "99" (Otra/Otro/No aplica) que es VÁLIDA: un recibo con "99" NO debe disparar
+// ERROR (falso positivo sistémico que tenía el catálogo viejo). Claves como string
+// EXACTO del archivo (comparación string estricto en validate.ts).
+// c_TipoContrato — 01–10 + 99 (el viejo paraba en 08; 09/10 son legítimos). PT25.
+exports.CAT_TIPO_CONTRATO = {
+    '01': 'Contrato de trabajo por tiempo indeterminado',
+    '02': 'Contrato de trabajo para obra determinada',
+    '03': 'Contrato de trabajo por tiempo determinado',
+    '04': 'Contrato de trabajo por temporada',
+    '05': 'Contrato de trabajo sujeto a prueba',
+    '06': 'Contrato de trabajo con capacitación inicial',
+    '07': 'Modalidad de contratación por pago de hora laborada',
+    '08': 'Modalidad de trabajo por comisión laboral',
+    '09': 'Modalidades de contratación donde no existe relación de trabajo',
+    '10': 'Jubilación, pensión, retiro',
+    '99': 'Otro contrato',
+};
+// c_TipoJornada — 01–08 + 99. PT26.
+exports.CAT_TIPO_JORNADA = {
+    '01': 'Diurna', '02': 'Nocturna', '03': 'Mixta', '04': 'Por hora',
+    '05': 'Reducida', '06': 'Continuada', '07': 'Partida', '08': 'Por turnos',
+    '99': 'Otra Jornada',
+};
+// c_TipoRegimen — 02–13 + 99 (NO existe "01"; el viejo "01 Ordinario…" era 100%
+// inventado). Primer valor válido 02 (Sueldos). PT27.
+exports.CAT_TIPO_REGIMEN = {
+    '02': 'Sueldos (Incluye ingresos señalados en la fracción I del artículo 94 de LISR)',
+    '03': 'Jubilados',
+    '04': 'Pensionados',
+    '05': 'Asimilados Miembros Sociedades Cooperativas Producción',
+    '06': 'Asimilados Integrantes Sociedades Asociaciones Civiles',
+    '07': 'Asimilados Miembros consejos',
+    '08': 'Asimilados comisionistas',
+    '09': 'Asimilados Honorarios',
+    '10': 'Asimilados acciones',
+    '11': 'Asimilados otros',
+    '12': 'Jubilados o Pensionados',
+    '13': 'Indemnización o Separación',
+    '99': 'Otro Régimen',
+};
+// c_RiesgoPuesto — UN DÍGITO "1".."5" + "99" (NO "01".."05": el archivo y el XML
+// real DEMO (RiesgoPuesto="3") usan un solo dígito). PT30. Strings, no números.
+exports.CAT_CLASE_RIESGO = {
+    '1': 'Clase I', '2': 'Clase II', '3': 'Clase III', '4': 'Clase IV', '5': 'Clase V',
+    '99': 'No aplica',
+};
+// c_PeriodicidadPago — 01–10 + 99 (el viejo omitía "03 Catorcenal" y mal-etiquetaba
+// 07–10). "10 Decenal" SÍ existe. PT31.
+exports.CAT_PERIODICIDAD = {
+    '01': 'Diario', '02': 'Semanal', '03': 'Catorcenal', '04': 'Quincenal',
+    '05': 'Mensual', '06': 'Bimestral', '07': 'Unidad obra', '08': 'Comisión',
+    '09': 'Precio alzado', '10': 'Decenal', '99': 'Otra Periodicidad',
+};
+// ── Familias de TipoPercepcion (c_TipoPercepcion) — subtotales de nómina ────────
+// Confirmadas por José contra catNomina.xls. El maestro de percepciones se parte en
+// tres subtotales: Separación/Indemnización, Jubilación/Pensión/Retiro, y "sueldo"
+// (todo lo demás). Usadas por PT40 (cuadre TotalSueldos) y PT44 (A3); reusables por
+// A4/PT47. La familia jubilación incluye 051/052/053 (jubilación a extrabajadores).
+exports.FAMILIA_SEPARACION = new Set(['022', '023', '025']); // → TotalSeparaciónIndemnización
+exports.FAMILIA_JUBILACION = new Set(['039', '044', '051', '052', '053']); // → TotalJubilaciónPensiónRetiro
+// Familia sueldo = todo TipoPercepcion EXCEPTO las dos familias anteriores.
+const esFamiliaSueldo = (tipoPercepcion) => !exports.FAMILIA_SEPARACION.has(tipoPercepcion) && !exports.FAMILIA_JUBILACION.has(tipoPercepcion);
+exports.esFamiliaSueldo = esFamiliaSueldo;
+// ── Matriz de clasificación gravado/exento (A4/PT47c) ───────────────────────────
+// FUENTE: Apéndice 6 de la Guía de llenado del CFDI de Nómina (SAT, versión 2026),
+// tabla del régimen 002-Sueldos. NO está en catNomina.xls (ese solo trae clave +
+// descripción). Transcrita y verificada visualmente contra el PDF oficial y validada
+// clave por clave por José; embebida en docs/nominaudit/spec_nominaudit_F2_A4.md.
+// NO EDITAR DE MEMORIA NI DESDE UNA CONVERSACIÓN: igual que con el incidente del
+// catNomina.xls, manda la fuente verificada, no la suposición. Solo se listan las
+// claves "de un solo lado"; cualquier otra clave es "Gravado y/o Exento" (el default
+// que NO advierte). 038 además tiene el candado duro 47b (exento debe ser 0).
+exports.PERCEP_SOLO_GRAVADO = new Set(['001', '009', '010', '013', '028', '038', '046', '049', '051', '054']);
+exports.PERCEP_SOLO_EXENTO = new Set(['027']);
+// Claves VÁLIDAS de c_TipoPercepcion (A4/PT47d — pertenencia al catálogo). 47 claves:
+// las 44 del catNomina.xls committeado (hoja c_TipoPercepcion, v2022) MÁS las 3 nuevas
+// de 2026 (054/055/056) que el .xls 2022 aún no trae pero SÍ están en el Apéndice 6
+// (PDF 2026, la misma fuente de PERCEP_SOLO_GRAVADO/EXENTO). Validar solo contra las 44
+// daría falso positivo en un recibo 2026 con clave 054. Una clave fuera de este set es
+// XML mal armado → ERROR (mismo trato que TipoContrato/TipoRegimen inválidos en A2).
+exports.CAT_TIPO_PERCEPCION_VALIDAS = new Set([
+    '001', '002', '003', '004', '005', '006', '009', '010', '011', '012', '013', '014', '015',
+    '019', '020', '021', '022', '023', '024', '025', '026', '027', '028', '029', '030', '031',
+    '032', '033', '034', '035', '036', '037', '038', '039', '044', '045', '046', '047', '048',
+    '049', '050', '051', '052', '053', '054', '055', '056',
+]);
+// ── c_Banco (A5/PT32) ───────────────────────────────────────────────────────────
+// Extraído de docs/nominaudit/catalogos-fuente/catNomina.xls, hoja c_Banco (v2.0 rev0).
+// Claves de 3 DÍGITOS con padding ("002", "012", "600"…) — distinto del padding de los
+// catálogos de A2; comparar contra su dominio TAL CUAL, sin normalizar (ver memoria de
+// A2 / reference_catalogos_sat_padding). El archivo trae 106 claves (la nota de la spec
+// decía 107 — manda el .xls, igual que con RiesgoPuesto en A2). Membresía = válido.
+exports.CAT_BANCO = {
+    '002': 'BANAMEX', '006': 'BANCOMEXT', '009': 'BANOBRAS', '012': 'BBVA BANCOMER',
+    '014': 'SANTANDER', '019': 'BANJERCITO', '021': 'HSBC', '030': 'BAJIO',
+    '032': 'IXE', '036': 'INBURSA', '037': 'INTERACCIONES', '042': 'MIFEL',
+    '044': 'SCOTIABANK', '058': 'BANREGIO', '059': 'INVEX', '060': 'BANSI',
+    '062': 'AFIRME', '072': 'BANORTE/IXE', '102': 'THE ROYAL BANK', '103': 'AMERICAN EXPRESS',
+    '106': 'BAMSA', '108': 'TOKYO', '110': 'JP MORGAN', '112': 'BMONEX',
+    '113': 'VE POR MAS', '116': 'ING', '124': 'DEUTSCHE', '126': 'CREDIT SUISSE',
+    '127': 'AZTECA', '128': 'AUTOFIN', '129': 'BARCLAYS', '130': 'COMPARTAMOS',
+    '131': 'BANCO FAMSA', '132': 'BMULTIVA', '133': 'ACTINVER', '134': 'WAL-MART',
+    '135': 'NAFIN', '136': 'INTERCAM BANCO', '137': 'BANCOPPEL', '138': 'ABC CAPITAL',
+    '139': 'UBS BANK', '140': 'CONSUBANCO', '141': 'VOLKSWAGEN', '143': 'CIBANCO',
+    '145': 'BBASE', '147': 'BANKAOOL', '148': 'PAGATODO', '149': 'FORJADORES',
+    '150': 'INMOBILIARIO', '151': 'DONDÉ', '152': 'BANCREA', '153': 'PROGRESO',
+    '154': 'BANCO FINTERRA', '155': 'ICBC', '156': 'SABADELL', '157': 'SHINHAN',
+    '158': 'MIZUHO BANK', '159': 'BANK OF CHINA', '160': 'BANCO S3', '166': 'BANSEFI',
+    '168': 'HIPOTECARIA FEDERAL', '600': 'MONEXCB', '601': 'GBM', '602': 'MASARI',
+    '605': 'VALUE', '606': 'ESTRUCTURADORES', '607': 'TIBER', '608': 'VECTOR',
+    '610': 'B&B', '614': 'ACCIVAL', '615': 'MERRILL LYNCH', '616': 'FINAMEX',
+    '617': 'VALMEX', '618': 'UNICA', '619': 'MAPFRE', '620': 'PROFUTURO',
+    '621': 'CB ACTINVER', '622': 'OACTIN', '623': 'SKANDIA', '626': 'CBDEUTSCHE',
+    '627': 'ZURICH', '628': 'ZURICHVI', '629': 'SU CASITA', '630': 'CB INTERCAM',
+    '631': 'CI BOLSA', '632': 'BULLTICK CB', '633': 'STERLING', '634': 'FINCOMUN',
+    '636': 'HDI SEGUROS', '637': 'ORDER', '638': 'AKALA', '640': 'CB JPMORGAN',
+    '642': 'REFORMA', '646': 'STP', '647': 'TELECOMM', '648': 'EVERCORE',
+    '649': 'SKANDIA', '651': 'SEGMTY', '652': 'ASEA', '653': 'KUSPIT',
+    '655': 'SOFIEXPRESS', '656': 'UNAGRA', '659': 'OPCIONES EMPRESARIALES DEL NOROESTE',
+    '670': 'LIBERTAD', '901': 'CLS', '902': 'INDEVAL',
+};
+// ── Entidades federativas de México (A5/PT36 — ClaveEntFed) ─────────────────────
+// Las 32 entidades de México. FUENTE: c_Estado del CFDI 4.0 oficial (versión
+// 2026-06-18), filtrado a c_Pais=MEX y validado por José; embebido en
+// docs/nominaudit/spec_nominaudit_F2_A5.md. NO EDITAR DE MEMORIA.
+// Críticas: CMX = Ciudad de México (NO "DIF", histórica pre-2016, fuera del catálogo
+// vigente). "MEX" = Estado de México (no el país). SOLO las 32 mexicanas: el c_Estado
+// completo trae USA/CAN, que NO aplican a nómina (trabajo subordinado en territorio
+// nacional) y además evita la colisión "NL" (Terranova, Canadá) vs "NLE" (Nuevo León).
+exports.ENTIDADES_MEX = new Set([
+    'AGU', 'BCN', 'BCS', 'CAM', 'CHP', 'CHH', 'COA', 'COL', 'CMX', 'DUR', 'GUA', 'GRO',
+    'HID', 'JAL', 'MEX', 'MIC', 'MOR', 'NAY', 'NLE', 'OAX', 'PUE', 'QUE', 'ROO', 'SLP',
+    'SIN', 'SON', 'TAB', 'TAM', 'TLA', 'VER', 'YUC', 'ZAC',
+]);
+
+modules["./catalogos"]=exports;}
+{const exports={};const require=(id)=>modules[id];
+"use strict";
+/*
+ * NominAudit — validaciones fiscales (PURO, sin React). LÓGICA SAGRADA.
+ *
+ * F1 (9): paridad 1:1 con el viejo (`ValidadorFiscal.ejecutar()`), todas ERROR.
+ * F2 · A1 (4): PT 11,12,13,19 (comparación contra constante / nodos triviales).
+ * F2 · A2 (9): PT 5,7,15,24,25,26,27,30,31 (condicional autocontenido + catálogo).
+ * F2 · A3 (6): PT 16,17,40,43,44,46 (cuadres aritméticos entre nodos).
+ * F2 · A4 (1): PT 47 — clasificación de percepciones (4 sub-reglas: 47d catálogo +
+ *   47a/47b duras + 47c heurística; ERROR/ADVERTENCIA). ÚNICO punto que emite VARIOS
+ *   ResultadoPunto (uno por percepción que falle). 47d se sumó tras review de #42.
+ * F2 · A5 (8): PT 21,22,23,28,32,33,36 (formato/catálogo del Receptor, "cuando
+ *   presente"→na salvo PT36 obligatorio) + PT48 (presencia "solo otros pagos", ERROR).
+ *   Con A5 el Grupo A queda completo: 37 PT distintos.
+ * F3 · C1 (2): PT 41,42 — cuadre de subtotal de familia + dependencia de presencia
+ *   (matriz 2×2). Cierra el trío de subtotales de percepciones junto a PT40 (A3): a
+ *   diferencia de PT40 (Sueldos, casi siempre existe), Separación/Jubilación son
+ *   condicionales, así que además del cuadre evalúan "¿debe existir el subtotal?". 39 PT.
+ * F3 · C2 (1): PT 20 — extemporaneidad de timbrado (FechaPago→FechaTimbrado) contra el
+ *   plazo de la Regla 2.7.5.1 RMF. Naturaleza ÚNICA (cálculo de fechas/días hábiles,
+ *   patrón ConciliaPay). Modelo híbrido honesto (la tabla del plazo depende del nº de
+ *   trabajadores, dato ausente del recibo): INFO siempre con atraso, ADVERTENCIA solo si
+ *   >11 días hábiles (el máximo de la tabla, indefendible bajo cualquier tamaño). 40 PT.
+ * F3 · C3 (5): PT 34,35,37,38,39 — condicionales de aplicabilidad y dependencias.
+ *   PT34/35 (SBC/SDI obligatorios solo en régimen 02, parametrizada), PT37 (SubContratación,
+ *   ERROR por entrada incompleta, ResultadoPunto[] como PT47), PT38 (cadena IMSS: ancla
+ *   RegistroPatronal + 5 eslabones, UN hallazgo que lista los faltantes), PT39 (RfcPatronOrigen
+ *   ausente/vacío/== emisor). PT29 (Departamento/Puesto) es INFORMATIVO, NO valida ni cuenta.
+ *   Con C3 el Grupo C (F3) queda completo: 45 PT distintos.
+ * NominAudit es ESTRUCTURAL: lee importes del XML y compara/cuadra; NO recalcula ISR.
+ *
+ * Opera sobre el Document crudo (mismo acceso que el viejo). Cada validación es una
+ * función PURA que devuelve un ResultadoPunto tri-valor pass|fail|na:
+ *   - pass = la regla aplica y se cumple (verde).
+ *   - fail = la regla aplica y se incumple (error/advertencia/info según severidad).
+ *   - na   = la condición de aplicabilidad NO se cumple → la validación no opina
+ *            (ni verde ni rojo; etiqueta gris en el panel, NO se silencia ni infla
+ *            el verde). Lo introduce A2 (PT7/PT15 condicionales, 24/26/30 opcionales).
+ * `ejecutarValidacion` corre todas, las foldea por estado/severidad y deriva el
+ * conteo + esValido. El panel y el conteo leen este resultado.
+ *
+ * `validarFormatoRFC` sigue exportada-pero-no-usada (regex de formato completo del
+ * RFC); PT5 valida longitud/coherencia, no formato (hueco diferido a F3).
+ */
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.diasHabilesEntre = exports.esFestivoLFT = exports.nthLunesDelMes = exports.parseFechaCalendario = exports.normalizarTexto = exports.validarFormatoRFC = void 0;
+exports.ejecutarValidacion = ejecutarValidacion;
+const catalogos_1 = require("./catalogos");
+// Regex de RFC del viejo (validarFormatoRFC). Formato completo; PT5 NO la usa (valida
+// longitud/coherencia). Reservada para un PT de formato en F3.
+const validarFormatoRFC = (rfc) => {
+    if (!rfc)
+        return false;
+    return /^[A-ZÑ&]{3,4}\d{6}[A-V0-9]{3}$/.test(rfc.toUpperCase());
+};
+exports.validarFormatoRFC = validarFormatoRFC;
+const attr = (el, a) => el?.getAttribute(a) ?? null;
+// Normalización de texto libre para comparación tolerante (PT13, y catálogos de
+// texto de A5). PURO y reutilizable: trim + minúsculas + remoción de acentos.
+//   normalizarTexto("  Pago de Nómina ") === "pago de nomina"
+const normalizarTexto = (s) => s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+exports.normalizarTexto = normalizarTexto;
+// Constructores de ResultadoPunto.
+const pasa = (numero, campo) => ({ numero, estado: 'pass', hallazgo: null, campo });
+const falla = (numero, campo, mensaje, severidad) => ({ numero, estado: 'fail', hallazgo: { numero, campo, mensaje, severidad }, campo });
+const noAplica = (numero, campo, motivo) => ({ numero, estado: 'na', hallazgo: null, campo, motivo });
+// Membresía en catálogo SAT (own keys; evita el ruido del prototipo con `in`).
+const enCatalogo = (cat, v) => v != null && Object.prototype.hasOwnProperty.call(cat, v);
+// Atributo numérico (NaN/ausente → 0). Para los cuadres aritméticos de A3.
+const numAttr = (el, a) => {
+    const p = parseFloat(attr(el, a) || '0');
+    return isNaN(p) ? 0 : p;
+};
+// Cuadre con tolerancia (A3 y PT45). pass si |a − b| ≤ tol (0.01 = un centavo).
+const cuadra = (a, b, tol = 0.01) => Math.abs(a - b) <= tol;
+// ── F1 — las 9 del viejo (todas ERROR, mensajes 1:1). El gate viejo==nuevo compara
+// NÚMEROS de PT, no mensajes; aun así se preservan idénticos. ───────────────────
+const validarPT1 = (comprobante) => {
+    const moneda = attr(comprobante, 'Moneda');
+    return moneda !== 'MXN'
+        ? falla(1, 'Comprobante.Moneda', `Debe ser "MXN", se encontró "${moneda}"`, 'error')
+        : pasa(1, 'Comprobante.Moneda');
+};
+const validarPT2 = (comprobante) => {
+    const tipo = attr(comprobante, 'TipoDeComprobante');
+    return tipo !== 'N'
+        ? falla(2, 'Comprobante.TipoDeComprobante', `Debe ser "N", se encontró "${tipo}"`, 'error')
+        : pasa(2, 'Comprobante.TipoDeComprobante');
+};
+const validarPT3 = (comprobante) => {
+    const exportacion = attr(comprobante, 'Exportacion');
+    return exportacion !== '01'
+        ? falla(3, 'Comprobante.Exportacion', `Debe ser "01", se encontró "${exportacion}"`, 'error')
+        : pasa(3, 'Comprobante.Exportacion');
+};
+const validarPT4 = (tieneInformacionGlobal) => tieneInformacionGlobal
+    ? falla(4, 'Comprobante.InformacionGlobal', 'No debe existir', 'error')
+    : pasa(4, 'Comprobante.InformacionGlobal');
+const validarPT8 = (receptor) => {
+    const regimen = attr(receptor, 'RegimenFiscalReceptor');
+    return regimen !== '605'
+        ? falla(8, 'Receptor.RegimenFiscalReceptor', `Debe ser "605", se encontró "${regimen}"`, 'error')
+        : pasa(8, 'Receptor.RegimenFiscalReceptor');
+};
+const validarPT9 = (receptor) => {
+    const uso = attr(receptor, 'UsoCFDI');
+    return uso !== 'CN01'
+        ? falla(9, 'Receptor.UsoCFDI', `Debe ser "CN01", se encontró "${uso}"`, 'error')
+        : pasa(9, 'Receptor.UsoCFDI');
+};
+const validarPT10 = (concepto) => {
+    const clave = attr(concepto, 'ClaveProdServ');
+    return clave !== '84111505'
+        ? falla(10, 'Concepto.ClaveProdServ', `Debe ser "84111505", se encontró "${clave}"`, 'error')
+        : pasa(10, 'Concepto.ClaveProdServ');
+};
+const validarPT18 = (concepto) => {
+    const objetoImp = attr(concepto, 'ObjetoImp');
+    return objetoImp !== '01'
+        ? falla(18, 'Concepto.ObjetoImp', `Debe ser "01", se encontró "${objetoImp}"`, 'error')
+        : pasa(18, 'Concepto.ObjetoImp');
+};
+// PT 45 — cuadre de deducciones. Aplica solo si existe el nodo <Deducciones>; si no
+// → na (no hay nada que cuadrar). DESVIACIÓN CONSCIENTE del viejo (aprobada por José):
+// el viejo lo tenía MUERTO (selector `[*|localName="Deducciones"]` siempre null) y
+// TotalDeducciones vive en <Nomina>, no en <Deducciones>. Implementado FUNCIONAL: sobre
+// el recibo real (balanceado) da pass → el gate F1 (0 errores) pasa igual; sólo dispara
+// en un descuadre real, que es lo que PT45 debe detectar.
+const validarPT45 = (nominaNode, deduccionesNode) => {
+    if (!deduccionesNode)
+        return noAplica(45, 'Deducciones.TotalDeducciones', 'El recibo no trae nodo Deducciones');
+    const totalDed = numAttr(nominaNode, 'TotalDeducciones');
+    const otrasDed = numAttr(deduccionesNode, 'TotalOtrasDeducciones');
+    const impuestos = numAttr(deduccionesNode, 'TotalImpuestosRetenidos');
+    return !cuadra(totalDed, otrasDed + impuestos)
+        ? falla(45, 'Deducciones.TotalDeducciones', `Inconsistencia en cálculo: ${totalDed} ≠ ${(otrasDed + impuestos).toFixed(2)}`, 'error')
+        : pasa(45, 'Deducciones.TotalDeducciones');
+};
+// ── F2 · A1 — comparación contra constante / nodos triviales (PT 11,12,13,19). ──
+const conceptoTieneNodo = (concepto, local) => !!concepto && Array.from(concepto.children).some(c => c.localName === local);
+// PT 11 — ClaveUnidad == "ACT" Y sin atributo Unidad (regla compuesta, aserción única).
+const validarPT11 = (concepto) => {
+    const claveUnidad = attr(concepto, 'ClaveUnidad');
+    const tieneUnidad = !!concepto?.hasAttribute('Unidad');
+    return (claveUnidad !== 'ACT' || tieneUnidad)
+        ? falla(11, 'Concepto.ClaveUnidad', "ClaveUnidad debe ser 'ACT' y el concepto no debe incluir nodo Unidad (nómina no lleva unidad de medida).", 'error')
+        : pasa(11, 'Concepto.ClaveUnidad');
+};
+// PT 12 — Cantidad == "1" por STRING ESTRICTO (no parseFloat; "1.0"/"01"/"2" disparan).
+const validarPT12 = (concepto) => attr(concepto, 'Cantidad') !== '1'
+    ? falla(12, 'Concepto.Cantidad', "Cantidad del concepto de nómina debe ser exactamente '1' (sin decimales).", 'error')
+    : pasa(12, 'Concepto.Cantidad');
+// PT 13 — Descripcion ~= "Pago de nómina" NORMALIZADA. ADVERTENCIA (texto libre, no invalida).
+const validarPT13 = (concepto) => (0, exports.normalizarTexto)(attr(concepto, 'Descripcion') ?? '') !== 'pago de nomina'
+    ? falla(13, 'Concepto.Descripcion', "Descripción del concepto difiere de 'Pago de nómina' (texto libre; verificar que corresponda a nómina).", 'advertencia')
+    : pasa(13, 'Concepto.Descripcion');
+// PT 19 — el Concepto no debe incluir nodos de otros comprobantes (OR sobre 4 hijos).
+const validarPT19 = (concepto) => ['Impuestos', 'CuentaPredial', 'InformacionAduanera', 'ComplementoConcepto']
+    .some(n => conceptoTieneNodo(concepto, n))
+    ? falla(19, 'Concepto', 'El concepto de nómina no debe incluir Impuestos, CuentaPredial, InformacionAduanera ni ComplementoConcepto.', 'error')
+    : pasa(19, 'Concepto');
+// ── F2 · A2 — condicional autocontenido + catálogo/dominio (PT 5,7,15,24,25,26,27,30,31).
+// Acceso: PT5 lee el cfdi:Emisor (1er Emisor); PT7-RFC el cfdi:Receptor (1er Receptor);
+// la CURP del trabajador (PT7) y PT24–31 el nomina12:Receptor (2º Receptor).
+// PT 5 — Emisor RFC↔CURP (condicional bidireccional, ramas mutuamente excluyentes).
+// RFC malformado (≠12 y ≠13) → PT5 no opina (pass); el formato es hueco aparte (F3).
+const validarPT5 = (cfdiEmisor) => {
+    const rfc = attr(cfdiEmisor, 'Rfc') ?? '';
+    const tieneCurp = !!attr(cfdiEmisor, 'Curp');
+    if (rfc.length === 12 && tieneCurp)
+        return falla(5, 'Emisor.Curp', 'Emisor persona moral (RFC 12) no debe incluir CURP.', 'error');
+    if (rfc.length === 13 && !tieneCurp)
+        return falla(5, 'Emisor.Curp', 'Emisor persona física (RFC 13) debe incluir CURP.', 'error');
+    return pasa(5, 'Emisor.RFC/CURP');
+};
+// PT 7 — CURP del trabajador obligatoria si RFC receptor genérico. na si no genérico.
+const RFC_GENERICO = 'XAXX010101000';
+const validarPT7 = (cfdiReceptor, nominaReceptor) => {
+    if (attr(cfdiReceptor, 'Rfc') !== RFC_GENERICO)
+        return noAplica(7, 'Receptor.Curp', 'RFC receptor no genérico');
+    return !attr(nominaReceptor, 'Curp')
+        ? falla(7, 'Receptor.Curp', 'RFC genérico (XAXX010101000) exige CURP del trabajador.', 'error')
+        : pasa(7, 'Receptor.Curp');
+};
+// PT 15 — CfdiRelacionados completo. na si no existe el nodo. Aserción única: la
+// primera rama que falle (a sin TipoRelacion → b sin hijos → c hijo sin UUID) gana.
+const validarPT15 = (cfdiRelacionados) => {
+    if (!cfdiRelacionados)
+        return noAplica(15, 'CfdiRelacionados', 'El recibo no trae CfdiRelacionados');
+    if (!attr(cfdiRelacionados, 'TipoRelacion'))
+        return falla(15, 'CfdiRelacionados', 'CfdiRelacionados sin TipoRelacion.', 'error');
+    const hijos = Array.from(cfdiRelacionados.children).filter(c => c.localName === 'CfdiRelacionado');
+    if (hijos.length === 0)
+        return falla(15, 'CfdiRelacionados', 'CfdiRelacionados sin UUID relacionado.', 'error');
+    if (hijos.some(h => !attr(h, 'UUID')))
+        return falla(15, 'CfdiRelacionado', 'CfdiRelacionado sin UUID.', 'error');
+    return pasa(15, 'CfdiRelacionados');
+};
+// PT 24 — Sindicalizado ∈ {"Sí","No"} (string estricto). ADVERTENCIA. na si ausente (opcional).
+const validarPT24 = (nominaReceptor) => {
+    const v = attr(nominaReceptor, 'Sindicalizado');
+    if (v === null)
+        return noAplica(24, 'Receptor.Sindicalizado', 'Campo opcional ausente');
+    return v !== 'Sí' && v !== 'No'
+        ? falla(24, 'Receptor.Sindicalizado', 'Sindicalizado fuera de dominio {Sí, No}.', 'advertencia')
+        : pasa(24, 'Receptor.Sindicalizado');
+};
+// PT 25 — TipoContrato ∈ c_TipoContrato (01–10 + 99). ERROR. Obligatorio: ausencia dispara.
+const validarPT25 = (nominaReceptor) => !enCatalogo(catalogos_1.CAT_TIPO_CONTRATO, attr(nominaReceptor, 'TipoContrato'))
+    ? falla(25, 'Receptor.TipoContrato', 'TipoContrato fuera de catálogo (01–10).', 'error')
+    : pasa(25, 'Receptor.TipoContrato');
+// PT 26 — TipoJornada ∈ c_TipoJornada (01–08 + 99). ADVERTENCIA. na si ausente (condicional).
+const validarPT26 = (nominaReceptor) => {
+    const v = attr(nominaReceptor, 'TipoJornada');
+    if (v === null)
+        return noAplica(26, 'Receptor.TipoJornada', 'Campo condicional ausente');
+    return !enCatalogo(catalogos_1.CAT_TIPO_JORNADA, v)
+        ? falla(26, 'Receptor.TipoJornada', 'TipoJornada fuera de catálogo (01–08).', 'advertencia')
+        : pasa(26, 'Receptor.TipoJornada');
+};
+// PT 27 — TipoRegimen ∈ c_TipoRegimen (02–13 + 99). ERROR. Obligatorio: ausencia dispara.
+const validarPT27 = (nominaReceptor) => !enCatalogo(catalogos_1.CAT_TIPO_REGIMEN, attr(nominaReceptor, 'TipoRegimen'))
+    ? falla(27, 'Receptor.TipoRegimen', 'TipoRegimen fuera de catálogo.', 'error')
+    : pasa(27, 'Receptor.TipoRegimen');
+// PT 30 — RiesgoPuesto ∈ c_RiesgoPuesto ("1".."5" + "99"). ADVERTENCIA. na si ausente (opcional).
+const validarPT30 = (nominaReceptor) => {
+    const v = attr(nominaReceptor, 'RiesgoPuesto');
+    if (v === null)
+        return noAplica(30, 'Receptor.RiesgoPuesto', 'Campo opcional ausente');
+    return !enCatalogo(catalogos_1.CAT_CLASE_RIESGO, v)
+        ? falla(30, 'Receptor.RiesgoPuesto', 'RiesgoPuesto fuera de rango (1–5).', 'advertencia')
+        : pasa(30, 'Receptor.RiesgoPuesto');
+};
+// PT 31 — PeriodicidadPago ∈ c_PeriodicidadPago (01–10 + 99). ERROR. Obligatorio: ausencia dispara.
+const validarPT31 = (nominaReceptor) => !enCatalogo(catalogos_1.CAT_PERIODICIDAD, attr(nominaReceptor, 'PeriodicidadPago'))
+    ? falla(31, 'Receptor.PeriodicidadPago', 'PeriodicidadPago fuera de catálogo.', 'error')
+    : pasa(31, 'Receptor.PeriodicidadPago');
+// ── F2 · A3 — cuadre aritmético entre nodos (PT 16,17,40,43,44,46). Patrón del PT45.
+// Todos pass/fail (NUNCA na): un componente ausente del cuadre vale 0 (no N/A; N/A se
+// reserva para aplicabilidad). Comparación numérica con tolerancia de un centavo.
+// Totales: Nomina tiene TotalPercepciones/TotalDeducciones/TotalOtrosPagos; Percepciones
+// tiene TotalSueldos/TotalGravado/TotalExento/TotalSeparacionIndemnizacion/
+// TotalJubilacionPensionRetiro.
+// PT 16 — Importe del concepto == TotalPercepciones + TotalOtrosPagos. ERROR.
+const validarPT16 = (concepto, nominaNode) => !cuadra(numAttr(concepto, 'Importe'), numAttr(nominaNode, 'TotalPercepciones') + numAttr(nominaNode, 'TotalOtrosPagos'))
+    ? falla(16, 'Concepto.Importe', 'Importe del concepto no cuadra con TotalPercepciones + TotalOtrosPagos.', 'error')
+    : pasa(16, 'Concepto.Importe');
+// PT 17 — Descuento del concepto == TotalDeducciones. ERROR.
+const validarPT17 = (concepto, nominaNode) => !cuadra(numAttr(concepto, 'Descuento'), numAttr(nominaNode, 'TotalDeducciones'))
+    ? falla(17, 'Concepto.Descuento', 'Descuento del concepto no cuadra con TotalDeducciones.', 'error')
+    : pasa(17, 'Concepto.Descuento');
+// PT 40 — TotalSueldos == Σ(ImporteGravado+ImporteExento) de la FAMILIA SUELDO (todo
+// TipoPercepcion EXCEPTO separación {022,023,025} y jubilación {039,044,051,052,053}).
+// ADVERTENCIA: subtotal de categoría que no invalida el recibo (los totales que el SAT
+// cruza cuadran); es el único que ve el desglose interno (PT44 está ciego a él).
+const validarPT40 = (percepcionesNode, percepcionItems) => {
+    const totalSueldos = numAttr(percepcionesNode, 'TotalSueldos');
+    const sumaSueldo = percepcionItems
+        .filter(p => (0, catalogos_1.esFamiliaSueldo)(attr(p, 'TipoPercepcion') ?? ''))
+        .reduce((s, p) => s + numAttr(p, 'ImporteGravado') + numAttr(p, 'ImporteExento'), 0);
+    return !cuadra(totalSueldos, sumaSueldo)
+        ? falla(40, 'Percepciones.TotalSueldos', 'TotalSueldos no cuadra con la suma de percepciones de sueldo.', 'advertencia')
+        : pasa(40, 'Percepciones.TotalSueldos');
+};
+// PT 43 — doble cuadre (TotalGravado==Σ ImporteGravado Y TotalExento==Σ ImporteExento).
+// ERROR. Aserción única, texto condicional según cuál descuadre (patrón PT5). La rama
+// exento queda cubierta-sin-mutación-dedicada (la mutación de gate altera el gravado).
+const validarPT43 = (percepcionesNode, percepcionItems) => {
+    const sumaGravado = percepcionItems.reduce((s, p) => s + numAttr(p, 'ImporteGravado'), 0);
+    const sumaExento = percepcionItems.reduce((s, p) => s + numAttr(p, 'ImporteExento'), 0);
+    if (!cuadra(numAttr(percepcionesNode, 'TotalGravado'), sumaGravado))
+        return falla(43, 'Percepciones.TotalGravado', 'TotalGravado no cuadra con la suma de ImporteGravado de los items.', 'error');
+    if (!cuadra(numAttr(percepcionesNode, 'TotalExento'), sumaExento))
+        return falla(43, 'Percepciones.TotalExento', 'TotalExento no cuadra con la suma de ImporteExento de los items.', 'error');
+    return pasa(43, 'Percepciones.TotalGravado/Exento');
+};
+// PT 44 — TotalPercepciones == TotalSueldos + TotalSeparaciónIndemnización +
+// TotalJubilaciónPensiónRetiro (subtotales ausentes = 0). ERROR. Cuadre aritmético PURO:
+// el chequeo de presencia "solo otros pagos → TotalPercepciones no debe existir" es de
+// otra naturaleza (presencia condicional) y se difiere a A5, NO va aquí.
+const validarPT44 = (nominaNode, percepcionesNode) => !cuadra(numAttr(nominaNode, 'TotalPercepciones'), numAttr(percepcionesNode, 'TotalSueldos')
+    + numAttr(percepcionesNode, 'TotalSeparacionIndemnizacion')
+    + numAttr(percepcionesNode, 'TotalJubilacionPensionRetiro'))
+    ? falla(44, 'Nomina.TotalPercepciones', 'TotalPercepciones no cuadra con la suma de sus subtotales.', 'error')
+    : pasa(44, 'Nomina.TotalPercepciones');
+// PT 46 — TotalOtrosPagos == Σ importes de los nodos OtroPago. ADVERTENCIA (subtotal de
+// categoría, como PT40). Sin OtrosPagos → Σ = 0.
+const validarPT46 = (nominaNode, otroPagoItems) => !cuadra(numAttr(nominaNode, 'TotalOtrosPagos'), otroPagoItems.reduce((s, o) => s + numAttr(o, 'Importe'), 0))
+    ? falla(46, 'Nomina.TotalOtrosPagos', 'TotalOtrosPagos no cuadra con la suma de OtrosPagos.', 'advertencia')
+    : pasa(46, 'Nomina.TotalOtrosPagos');
+// ── F2 · A4 — PT 47 (clasificación de percepciones). ÚNICO punto que emite VARIOS
+// ResultadoPunto: itera cada Percepcion y puede producir un hallazgo POR ITEM, de
+// severidad distinta. Devuelve ResultadoPunto[] (todos numero 47); ejecutarValidacion
+// los hace spread en `puntos`, y el fold ya procesa cada uno independiente — no hay
+// acoplamiento nuevo ("1 regla → N hallazgos" sobre la invariante "1 ResultadoPunto =
+// 1 hallazgo singular"). El panel los agrupa por su badge "PT 47".
+//
+// CUATRO sub-reglas, con PRECEDENCIA catálogo > dura > heurística (no reordenar):
+//   47d (catálogo, universal): TipoPercepcion ∉ c_TipoPercepcion → ERROR. PRIMERO: una
+//        clave inexistente es XML mal armado; no tiene sentido preguntar "¿puede ser
+//        exenta?" de una clave que no existe (mismo principio que poner 47b antes del
+//        gate de régimen). Cierra el hueco "999 → pass por defecto".
+//   47a (Rev. E, universal): grav==0 Y exento==0 en la misma percepción → ERROR.
+//   47b (Rev. E, universal): TipoPercepcion "038" con exento>0 → ERROR. Gana sobre 47c.
+//   47c (heurística matriz, SOLO régimen 02): clave solo-gravado con exento>0, o clave
+//        solo-exento con grav>0 → ADVERTENCIA.
+// El `continue` (return temprano de la lambda) tras 47d/47a/47b garantiza UNA entrada por
+// percepción y la precedencia. 47d/47a/47b están ANTES del gate `régimen==='02'` a
+// propósito: son universales (corren en todo régimen); solo 47c se salta cuando el
+// régimen no es Sueldos. NO mover el gate hacia arriba ni reordenar las sub-reglas.
+//
+// Entrada-resumen (exactamente una, al final): régimen≠02 → na (47c no aplica); si no y
+// SIN fallas → pass. Si hubo fallas en régimen 02, NO se agrega resumen (las fallas YA
+// representan el punto; un pass espurio inflaría el verde / doble-contaría).
+const validarPT47 = (percepcionItems, nominaReceptor) => {
+    const esSueldos = attr(nominaReceptor, 'TipoRegimen') === '02';
+    const out = [];
+    percepcionItems.forEach((p, i) => {
+        const tipo = attr(p, 'TipoPercepcion') ?? '';
+        const g = numAttr(p, 'ImporteGravado');
+        const e = numAttr(p, 'ImporteExento');
+        const campo = `Percepcion[${i}] (${tipo || '—'})`;
+        if (!catalogos_1.CAT_TIPO_PERCEPCION_VALIDAS.has(tipo)) {
+            out.push(falla(47, campo, 'TipoPercepcion fuera del catálogo c_TipoPercepcion.', 'error'));
+            return; // 47d primero: clave inexistente, no evaluar 47a/47b/47c.
+        }
+        if (g === 0 && e === 0) {
+            out.push(falla(47, campo, 'Percepción con ImporteGravado y ImporteExento ambos en cero (Rev. E: toda percepción debe declarar al menos un importe).', 'error'));
+            return; // 47a gana; no evaluar 47b/47c sobre esta percepción.
+        }
+        if (tipo === '038' && e > 0) {
+            out.push(falla(47, campo, "TipoPercepcion '038' no admite ImporteExento (Rev. E: debe ser 0).", 'error'));
+            return; // 47b (dura) gana sobre 47c (advertencia) en régimen 02.
+        }
+        if (esSueldos) {
+            if (catalogos_1.PERCEP_SOLO_GRAVADO.has(tipo) && e > 0)
+                out.push(falla(47, campo, `TipoPercepcion '${tipo}' es de clasificación sólo-gravado; trae ImporteExento>0 (revisar contra la matriz SAT, Apéndice 6).`, 'advertencia'));
+            else if (catalogos_1.PERCEP_SOLO_EXENTO.has(tipo) && g > 0)
+                out.push(falla(47, campo, `TipoPercepcion '${tipo}' es de clasificación sólo-exento; trae ImporteGravado>0 (revisar contra la matriz SAT, Apéndice 6).`, 'advertencia'));
+        }
+    });
+    if (!esSueldos)
+        out.push(noAplica(47, 'Percepciones · clasificación G/E', 'Matriz de clasificación disponible solo para régimen Sueldos (02).'));
+    else if (out.length === 0)
+        out.push(pasa(47, 'Percepciones · clasificación G/E'));
+    return out;
+};
+// ── F2 · A5 — formato/catálogo "cuando presente" + PT48 presencia. Todos leen el
+// nomina12:Receptor (atributos opcionales del complemento). Patrón uniforme tri-valor:
+// ausente → na (opcional, no opina), presente+válido → pass, presente+inválido → su
+// severidad. EXCEPCIÓN PT36 (ClaveEntFed) OBLIGATORIO: ausencia DISPARA, no na.
+// Comparación string/formato exacto, sin normalizar (coherente con A2).
+// PT 21 — NumSeguridadSocial: 11 dígitos exactos. ADVERTENCIA. na si ausente.
+const validarPT21 = (nominaReceptor) => {
+    const v = attr(nominaReceptor, 'NumSeguridadSocial');
+    if (v === null)
+        return noAplica(21, 'Receptor.NumSeguridadSocial', 'Campo opcional ausente');
+    return !/^\d{11}$/.test(v)
+        ? falla(21, 'Receptor.NumSeguridadSocial', 'NumSeguridadSocial debe tener 11 dígitos.', 'advertencia')
+        : pasa(21, 'Receptor.NumSeguridadSocial');
+};
+// PT 22 — FechaInicioRelLaboral: formato AAAA-MM-DD (solo patrón, no validez
+// calendárica — el SAT ya rechaza fechas imposibles al timbrar). ADVERTENCIA. na si ausente.
+const validarPT22 = (nominaReceptor) => {
+    const v = attr(nominaReceptor, 'FechaInicioRelLaboral');
+    if (v === null)
+        return noAplica(22, 'Receptor.FechaInicioRelLaboral', 'Campo opcional ausente');
+    return !/^\d{4}-\d{2}-\d{2}$/.test(v)
+        ? falla(22, 'Receptor.FechaInicioRelLaboral', 'FechaInicioRelLaboral debe tener formato AAAA-MM-DD.', 'advertencia')
+        : pasa(22, 'Receptor.FechaInicioRelLaboral');
+};
+// PT 23 — Antigüedad: duración ISO 8601 `PnW` o `PnYnMnD` (≥1 componente; "P" pelón
+// falla). INFO (bajo impacto). na si ausente. El atributo lleva ü (Antigüedad).
+const validarPT23 = (nominaReceptor) => {
+    const v = attr(nominaReceptor, 'Antigüedad');
+    if (v === null)
+        return noAplica(23, 'Receptor.Antigüedad', 'Campo opcional ausente');
+    return !/^P(\d+W|\d+Y(\d+M)?(\d+D)?|\d+M(\d+D)?|\d+D)$/.test(v)
+        ? falla(23, 'Receptor.Antigüedad', 'Antigüedad debe tener formato PnW o PnYnMnD.', 'info')
+        : pasa(23, 'Receptor.Antigüedad');
+};
+// PT 28 — NumEmpleado: longitud 1–15 posiciones. ADVERTENCIA. na si ausente.
+const validarPT28 = (nominaReceptor) => {
+    const v = attr(nominaReceptor, 'NumEmpleado');
+    if (v === null)
+        return noAplica(28, 'Receptor.NumEmpleado', 'Campo opcional ausente');
+    return v.length < 1 || v.length > 15
+        ? falla(28, 'Receptor.NumEmpleado', 'NumEmpleado debe tener entre 1 y 15 posiciones.', 'advertencia')
+        : pasa(28, 'Receptor.NumEmpleado');
+};
+// PT 32 — Banco ∈ c_Banco (106 claves, 3 díg). ADVERTENCIA. na si ausente.
+const validarPT32 = (nominaReceptor) => {
+    const v = attr(nominaReceptor, 'Banco');
+    if (v === null)
+        return noAplica(32, 'Receptor.Banco', 'Campo opcional ausente');
+    return !enCatalogo(catalogos_1.CAT_BANCO, v)
+        ? falla(32, 'Receptor.Banco', 'Banco fuera del catálogo c_Banco.', 'advertencia')
+        : pasa(32, 'Receptor.Banco');
+};
+// PT 33 — CuentaBancaria: longitud ∈ {10,11,15,16,18} (cuenta/tarjeta/CLABE; solo
+// longitud, no dígito verificador). ADVERTENCIA. na si ausente.
+const LONGITUDES_CUENTA = new Set([10, 11, 15, 16, 18]);
+const validarPT33 = (nominaReceptor) => {
+    const v = attr(nominaReceptor, 'CuentaBancaria');
+    if (v === null)
+        return noAplica(33, 'Receptor.CuentaBancaria', 'Campo opcional ausente');
+    return !LONGITUDES_CUENTA.has(v.length)
+        ? falla(33, 'Receptor.CuentaBancaria', 'CuentaBancaria con longitud no estándar (10,11,15,16,18).', 'advertencia')
+        : pasa(33, 'Receptor.CuentaBancaria');
+};
+// PT 36 — ClaveEntFed ∈ 32 entidades MEX. ADVERTENCIA. OBLIGATORIO: ausencia DISPARA
+// (no na). Mensaje distinto según ausente vs fuera de catálogo.
+const validarPT36 = (nominaReceptor) => {
+    const v = attr(nominaReceptor, 'ClaveEntFed');
+    if (v === null)
+        return falla(36, 'Receptor.ClaveEntFed', 'ClaveEntFed es obligatorio.', 'advertencia');
+    return !catalogos_1.ENTIDADES_MEX.has(v)
+        ? falla(36, 'Receptor.ClaveEntFed', 'ClaveEntFed fuera del catálogo de entidades de México.', 'advertencia')
+        : pasa(36, 'Receptor.ClaveEntFed');
+};
+// PT 48 — presencia "solo otros pagos" (ERROR). Integridad ESTRUCTURAL binaria
+// (pass/fail, NUNCA na): a diferencia de PT7/PT15/PT47c, no es un condicional de
+// aplicabilidad sino una regla que un recibo bien armado cumple (como PT11/PT19). Guía
+// SAT: si solo se registran OtrosPagos (cero Percepcion reales), el nodo Percepciones /
+// TotalPercepciones NO debe existir. Número propio PT48: independiente de PT44/A3.
+const validarPT48 = (percepcionItems, percepcionesNode, nominaNode) => {
+    const nodoPercepcionesExiste = !!percepcionesNode || !!nominaNode?.hasAttribute('TotalPercepciones');
+    return percepcionItems.length === 0 && nodoPercepcionesExiste
+        ? falla(48, 'Percepciones', 'Recibo con solo OtrosPagos: el nodo Percepciones no debe existir.', 'error')
+        : pasa(48, 'Percepciones (presencia)');
+};
+// ── F3 · C1 — cuadre de subtotal de familia + dependencia de presencia (PT 41,42).
+// Cada punto evalúa DOS booleanos sobre su familia de percepciones (matriz 2×2):
+//   ¿items?    = existe ≥1 Percepcion con TipoPercepcion ∈ familia del punto.
+//   ¿subtotal? = el atributo de subtotal está PRESENTE en el nodo Percepciones
+//                (hasAttribute, NO numAttr: un subtotal declarado "0.00" es presencia,
+//                 distinto de ausente — confunde rama c con cuadre a cero si se mira el valor).
+//   sí/sí → cuadra(Σ(grav+exento) de los items, subtotal, 0.01) → pass; descuadre → ADVERTENCIA.
+//   sí/no → ERROR (rama a): items de la familia sin declarar su subtotal.
+//   no/sí → ADVERTENCIA (rama b): subtotal huérfano sin items que lo respalden.
+//   no/no → N/A (rama c): ni items ni subtotal (caso correcto del recibo normal).
+// Las celdas son mutuamente excluyentes → a lo sumo un hallazgo por punto (o pass, o na),
+// con DOS severidades internas (ERROR rama a, ADVERTENCIA cuadre+rama b). Parametrizada
+// para PT41 (separación) y PT42 (jubilación) — misma matriz, distinta familia/subtotal.
+const validarSubtotalFamilia = (numero, campo, subtotalAttr, familia, percepcionesNode, percepcionItems, msg) => {
+    const items = percepcionItems.filter(p => familia.has(attr(p, 'TipoPercepcion') ?? ''));
+    const hayItems = items.length > 0;
+    const haySubtotal = !!percepcionesNode?.hasAttribute(subtotalAttr);
+    if (hayItems && haySubtotal) {
+        const suma = items.reduce((s, p) => s + numAttr(p, 'ImporteGravado') + numAttr(p, 'ImporteExento'), 0);
+        return !cuadra(suma, numAttr(percepcionesNode, subtotalAttr))
+            ? falla(numero, campo, msg.descuadre, 'advertencia')
+            : pasa(numero, campo);
+    }
+    if (hayItems)
+        return falla(numero, campo, msg.faltaSubtotal, 'error'); // sí/no
+    if (haySubtotal)
+        return falla(numero, campo, msg.huerfano, 'advertencia'); // no/sí
+    return noAplica(numero, campo, msg.sinItems); // no/no
+};
+// PT 41 — TotalSeparaciónIndemnización (familia 022/023/025).
+const validarPT41 = (percepcionesNode, percepcionItems) => validarSubtotalFamilia(41, 'Percepciones.TotalSeparacionIndemnizacion', 'TotalSeparacionIndemnizacion', catalogos_1.FAMILIA_SEPARACION, percepcionesNode, percepcionItems, {
+    descuadre: 'TotalSeparacionIndemnización no cuadra con la suma de percepciones de separación/indemnización.',
+    faltaSubtotal: 'Hay percepciones de separación/indemnización (022/023/025) pero falta el subtotal TotalSeparacionIndemnización.',
+    huerfano: 'TotalSeparacionIndemnización declarado sin percepciones de separación/indemnización que lo respalden.',
+    sinItems: 'Sin percepciones de separación/indemnización.',
+});
+// PT 42 — TotalJubilaciónPensiónRetiro (familia 039/044/051/052/053).
+const validarPT42 = (percepcionesNode, percepcionItems) => validarSubtotalFamilia(42, 'Percepciones.TotalJubilacionPensionRetiro', 'TotalJubilacionPensionRetiro', catalogos_1.FAMILIA_JUBILACION, percepcionesNode, percepcionItems, {
+    descuadre: 'TotalJubilaciónPensiónRetiro no cuadra con la suma de percepciones de jubilación/pensión/retiro.',
+    faltaSubtotal: 'Hay percepciones de jubilación/pensión/retiro (039/044/051/052/053) pero falta el subtotal TotalJubilaciónPensiónRetiro.',
+    huerfano: 'TotalJubilaciónPensiónRetiro declarado sin percepciones que lo respalden.',
+    sinItems: 'Sin percepciones de jubilación/pensión/retiro.',
+});
+// ── F3 · C2 — extemporaneidad de timbrado (PT 20). Cálculo de días hábiles, naturaleza
+// única en NominAudit (patrón ConciliaPay). Helpers PUROS y reutilizables.
+// Parsea "AAAA-MM-DD" o "AAAA-MM-DDThh:mm:ss" → fecha-CALENDARIO en UTC (la hora se
+// trunca). Todo el cómputo en UTC con getUTC* evita el off-by-one por huso horario
+// (FechaTimbrado trae hora, FechaPago no; comparar timestamps cruzaría días). null si
+// no empieza con un AAAA-MM-DD válido.
+const parseFechaCalendario = (s) => {
+    if (!s)
+        return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if (!m)
+        return null;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return isNaN(d.getTime()) ? null : d;
+};
+exports.parseFechaCalendario = parseFechaCalendario;
+// N-ésimo lunes del mes (1-indexado) → día del mes. mes0 = 0..11 (enero=0). Para los
+// festivos móviles del Art. 74 LFT (calculados POR AÑO, NO hardcodeados).
+const nthLunesDelMes = (anio, mes0, n) => {
+    const dow1 = new Date(Date.UTC(anio, mes0, 1)).getUTCDay(); // 0=Dom..6=Sáb
+    const offset = (1 - dow1 + 7) % 7; // días hasta el 1er lunes
+    return 1 + offset + (n - 1) * 7;
+};
+exports.nthLunesDelMes = nthLunesDelMes;
+// Festivos oficiales del Art. 74 LFT (8). Fijos: Año Nuevo (1-ene), Día del Trabajo
+// (1-may), Independencia (16-sep), Navidad (25-dic). Móviles (por año): 1er lunes de
+// febrero (Constitución), 3er lunes de marzo (Benito Juárez), 3er lunes de noviembre
+// (Revolución). Transmisión del Poder Ejecutivo Federal: 1-oct cada 6 años (2024, 2030,
+// 2036… → año % 6 === 2; reforma 2024 movió la fecha de dic a oct) — raro y fuera del
+// rango 2025-26, pero implementado correcto. NO inhábiles para plazos fiscales (decisión
+// de José): Semana Santa, 2-nov, 12-dic — NO se incluyen.
+const esFestivoLFT = (fecha) => {
+    const y = fecha.getUTCFullYear();
+    const m = fecha.getUTCMonth() + 1; // 1..12
+    const d = fecha.getUTCDate();
+    if (m === 1 && d === 1)
+        return true; // Año Nuevo
+    if (m === 5 && d === 1)
+        return true; // Día del Trabajo
+    if (m === 9 && d === 16)
+        return true; // Independencia
+    if (m === 12 && d === 25)
+        return true; // Navidad
+    if (m === 2 && d === (0, exports.nthLunesDelMes)(y, 1, 1))
+        return true; // 1er lunes febrero
+    if (m === 3 && d === (0, exports.nthLunesDelMes)(y, 2, 3))
+        return true; // 3er lunes marzo
+    if (m === 11 && d === (0, exports.nthLunesDelMes)(y, 10, 3))
+        return true; // 3er lunes noviembre
+    if (m === 10 && d === 1 && y % 6 === 2)
+        return true; // Transmisión Poder Ejecutivo
+    return false;
+};
+exports.esFestivoLFT = esFestivoLFT;
+// Días hábiles entre dos fechas-calendario (excluye sáb/dom y festivos LFT). 0 si fin ≤
+// ini (timbrar el mismo día o ANTES del pago está siempre en plazo — la regla lo permite).
+// Cuenta los días desde ini+1 hasta fin inclusive que son hábiles.
+const diasHabilesEntre = (ini, fin) => {
+    if (fin.getTime() <= ini.getTime())
+        return 0;
+    let count = 0;
+    const cur = new Date(ini.getTime());
+    while (cur.getTime() < fin.getTime()) {
+        cur.setUTCDate(cur.getUTCDate() + 1);
+        const dow = cur.getUTCDay();
+        if (dow !== 0 && dow !== 6 && !(0, exports.esFestivoLFT)(cur))
+            count++;
+    }
+    return count;
+};
+exports.diasHabilesEntre = diasHabilesEntre;
+// PT 20 — extemporaneidad de timbrado vs Regla 2.7.5.1 RMF. Modelo híbrido (la tabla
+// del plazo escala con el nº de trabajadores, dato que NO está en el recibo individual):
+// INFO siempre con atraso (dato objetivo que el fiscalista juzga contra su fila), y solo
+// ADVERTENCIA si supera 11 días hábiles (máximo de la tabla, indefendible bajo cualquier
+// tamaño). pass si se timbró el mismo día o antes del pago. Fechas ausentes/malformadas →
+// pass (no opina; ambas son obligatorias en un CFDI real, no inflar falsos positivos).
+const validarPT20 = (nominaNode, timbreNode) => {
+    const pago = (0, exports.parseFechaCalendario)(attr(nominaNode, 'FechaPago'));
+    const timbrado = (0, exports.parseFechaCalendario)(attr(timbreNode, 'FechaTimbrado'));
+    if (!pago || !timbrado)
+        return pasa(20, 'TimbreFiscalDigital.FechaTimbrado');
+    const n = (0, exports.diasHabilesEntre)(pago, timbrado);
+    if (n === 0)
+        return pasa(20, 'TimbreFiscalDigital.FechaTimbrado');
+    return n > 11
+        ? falla(20, 'TimbreFiscalDigital.FechaTimbrado', `CFDI timbrado ${n} días hábiles después del pago, excede el plazo máximo de 11 días hábiles de la Regla 2.7.5.1 RMF.`, 'advertencia')
+        : falla(20, 'TimbreFiscalDigital.FechaTimbrado', `CFDI timbrado ${n} días hábiles después de la fecha de pago.`, 'info');
+};
+// ── F3 · C3 — condicionales de aplicabilidad y dependencias (PT 34,35,37,38,39).
+// NOTA ESTRUCTURAL: la spec lista RegistroPatronal/RfcPatronOrigen "del nomina12:Receptor",
+// pero ambos son atributos del nomina12:EMISOR (confirmado contra el XML real y el parser:
+// registroPatronal se lee de emisores[1]). Los 5 eslabones de la cadena IMSS (NSS,
+// FechaInicio, Antigüedad, RiesgoPuesto, SDI) sí están en el nomina12:Receptor. Se
+// implementa contra la estructura real (ancla en Emisor, eslabones en Receptor), igual que
+// la disciplina "manda la fuente" del incidente catNomina.xls.
+// PT 34/35 — salario por régimen (SBC/SDI). Obligatorios SOLO en régimen 02 (Sueldos): el
+// IMSS los exige ahí. Cualquier otro régimen → na (cero falsos positivos en asimilados/
+// jubilados, confirmado José). Parametrizada (misma regla, distinto atributo).
+const validarSalarioPorRegimen = (numero, campo, attrName, mensaje, nominaReceptor) => {
+    if (attr(nominaReceptor, 'TipoRegimen') !== '02')
+        return noAplica(numero, campo, 'No procede para el régimen declarado (solo aplica a Sueldos, 02).');
+    const v = attr(nominaReceptor, attrName);
+    return v === null || v.trim() === '' ? falla(numero, campo, mensaje, 'error') : pasa(numero, campo);
+};
+const validarPT34 = (nominaReceptor) => validarSalarioPorRegimen(34, 'Receptor.SalarioBaseCotApor', 'SalarioBaseCotApor', 'SalarioBaseCotApor es obligatorio para régimen de Sueldos (02) y está ausente.', nominaReceptor);
+const validarPT35 = (nominaReceptor) => validarSalarioPorRegimen(35, 'Receptor.SalarioDiarioIntegrado', 'SalarioDiarioIntegrado', 'SalarioDiarioIntegrado es obligatorio para régimen de Sueldos (02) y está ausente.', nominaReceptor);
+// PT 37 — SubContratación: nodo opcional y REPETIBLE (hijo del nomina12:Receptor). Ausente
+// → na (caso normal post-reforma 2021). Presente → ERROR por CADA entrada con RfcLabora
+// vacío o PorcentajeTiempo no numérico. Emite ResultadoPunto[] (patrón PT47: un hallazgo
+// por entrada mala + pass si todas válidas). NO valida cuadre a 100% ni formato del RFC
+// (solo presencia/no-vacío, consistente con PT5/PT15/PT39).
+const validarPT37 = (subContratacionNodes) => {
+    if (subContratacionNodes.length === 0)
+        return [noAplica(37, 'Receptor.SubContratacion', 'Sin nodo SubContratación (caso normal post-reforma 2021).')];
+    const out = [];
+    subContratacionNodes.forEach((s, i) => {
+        const rfc = attr(s, 'RfcLabora');
+        const pct = attr(s, 'PorcentajeTiempo');
+        const faltantes = [];
+        if (rfc === null || rfc.trim() === '')
+            faltantes.push('RfcLabora');
+        if (pct === null || pct.trim() === '' || isNaN(parseFloat(pct)))
+            faltantes.push('PorcentajeTiempo');
+        if (faltantes.length)
+            out.push(falla(37, `SubContratacion[${i}]`, `SubContratación[${i}]: falta ${faltantes.join(' y ')}.`, 'error'));
+    });
+    if (out.length === 0)
+        out.push(pasa(37, 'Receptor.SubContratacion'));
+    return out;
+};
+// PT 38 — cadena de dependencias IMSS. El RegistroPatronal (en nomina12:Emisor) es el
+// ancla: su presencia señala relación laboral IMSS y obliga los 5 eslabones (en el
+// nomina12:Receptor). Ausente/vacío → na (no hay relación IMSS declarada). Presente →
+// faltar CUALQUIER eslabón = UN solo ERROR que LISTA todos los faltantes (más legible que
+// 5 hallazgos sueltos). Solo PRESENCIA; el FORMATO de cada campo lo validan PT21/22/23/30/35
+// por su cuenta (separación de responsabilidades, sin solapamiento — decisión José Opción A).
+// INTERACCIÓN DOCUMENTADA (no bug): si falta SDI en régimen 02 disparan DOS ERROR — PT35
+// (SDI obligatorio en régimen 02) y PT38 (SDI es eslabón de la cadena IMSS). Doble cobertura
+// LEGÍTIMA: dos razones distintas para exigir el mismo campo; el fiscalista lo ve por ambos.
+const ESLABONES_IMSS = [
+    { attr: 'NumSeguridadSocial', label: 'NSS' },
+    { attr: 'FechaInicioRelLaboral', label: 'FechaInicioRelLaboral' },
+    { attr: 'Antigüedad', label: 'Antigüedad' },
+    { attr: 'RiesgoPuesto', label: 'RiesgoPuesto' },
+    { attr: 'SalarioDiarioIntegrado', label: 'SalarioDiarioIntegrado' },
+];
+const validarPT38 = (nominaEmisor, nominaReceptor) => {
+    const rp = attr(nominaEmisor, 'RegistroPatronal');
+    if (rp === null || rp.trim() === '')
+        return noAplica(38, 'Emisor.RegistroPatronal', 'Sin RegistroPatronal: no hay relación IMSS declarada.');
+    const faltantes = ESLABONES_IMSS
+        .filter(e => { const v = attr(nominaReceptor, e.attr); return v === null || v.trim() === ''; })
+        .map(e => e.label);
+    return faltantes.length
+        ? falla(38, 'Receptor (cadena IMSS)', `Hay RegistroPatronal pero faltan datos de la relación IMSS: ${faltantes.join(', ')}.`, 'error')
+        : pasa(38, 'Receptor (cadena IMSS)');
+};
+// PT 39 — RfcPatronOrigen (en nomina12:Emisor): dispersión de nómina por tercero. Ausente
+// → na (caso normal, el patrón emite su propia nómina). Vacío → ERROR. == RfcEmisor (el
+// cfdi:Emisor.Rfc de PT5) → ADVERTENCIA (no hay tercero dispersor real). Distinto y no
+// vacío → pass. Dos severidades internas (ramas mutuamente excluyentes). Solo presencia/
+// no-vacío, no formato (consistente con PT5/PT15/PT37).
+const validarPT39 = (nominaEmisor, cfdiEmisor) => {
+    const v = attr(nominaEmisor, 'RfcPatronOrigen');
+    if (v === null)
+        return noAplica(39, 'Emisor.RfcPatronOrigen', 'Sin RfcPatronOrigen: el patrón emite su propia nómina.');
+    if (v.trim() === '')
+        return falla(39, 'Emisor.RfcPatronOrigen', 'RfcPatronOrigen declarado pero vacío.', 'error');
+    if (v === attr(cfdiEmisor, 'Rfc'))
+        return falla(39, 'Emisor.RfcPatronOrigen', 'RfcPatronOrigen igual al RFC del emisor: no hay tercero dispersor real.', 'advertencia');
+    return pasa(39, 'Emisor.RfcPatronOrigen');
+};
+function ejecutarValidacion(xmlDoc) {
+    // Acceso a nodos. F1 conserva su acceso original (paridad); A2 añade el resto.
+    const comprobante = xmlDoc.querySelector('[Version][TipoDeComprobante]');
+    const receptor = xmlDoc.querySelector('Receptor'); // 1er Receptor = cfdi:Receptor
+    const concepto = xmlDoc.querySelector('Concepto');
+    // Namespace-agnóstico (mismo recorrido que el parser): primero/todos por localName.
+    const all = Array.from(xmlDoc.getElementsByTagName('*'));
+    const allByLocal = (local) => all.filter(e => e.localName === local);
+    const firstByLocal = (local) => all.find(e => e.localName === local) ?? null;
+    const cfdiEmisor = allByLocal('Emisor')[0] ?? null; // 1er Emisor = cfdi:Emisor
+    const nominaEmisor = allByLocal('Emisor')[1] ?? null; // 2º Emisor = nomina12:Emisor (RegistroPatronal, RfcPatronOrigen)
+    const nominaReceptor = allByLocal('Receptor')[1] ?? null; // 2º Receptor = nomina12:Receptor
+    const subContratacionNodes = allByLocal('SubContratacion'); // hijos del nomina12:Receptor (PT37)
+    const cfdiRelacionados = firstByLocal('CfdiRelacionados');
+    const nominaNode = firstByLocal('Nomina');
+    const deduccionesNode = firstByLocal('Deducciones');
+    const percepcionesNode = firstByLocal('Percepciones'); // contenedor (subtotales)
+    const percepcionItems = allByLocal('Percepcion'); // items (localName exacto ≠ 'Percepciones')
+    const otroPagoItems = allByLocal('OtroPago');
+    const timbreNode = firstByLocal('TimbreFiscalDigital'); // tfd: (FechaTimbrado, PT20)
+    // Todas las validaciones → ResultadoPunto, ordenadas por número de PT.
+    const puntos = [
+        // F1
+        validarPT1(comprobante), validarPT2(comprobante), validarPT3(comprobante),
+        validarPT4(!!xmlDoc.querySelector('InformacionGlobal')),
+        validarPT8(receptor), validarPT9(receptor),
+        validarPT10(concepto), validarPT18(concepto),
+        validarPT45(nominaNode, deduccionesNode),
+        // A1
+        validarPT11(concepto), validarPT12(concepto), validarPT13(concepto), validarPT19(concepto),
+        // A2
+        validarPT5(cfdiEmisor),
+        validarPT7(receptor, nominaReceptor),
+        validarPT15(cfdiRelacionados),
+        validarPT24(nominaReceptor), validarPT25(nominaReceptor), validarPT26(nominaReceptor),
+        validarPT27(nominaReceptor), validarPT30(nominaReceptor), validarPT31(nominaReceptor),
+        // A3
+        validarPT16(concepto, nominaNode), validarPT17(concepto, nominaNode),
+        validarPT40(percepcionesNode, percepcionItems), validarPT43(percepcionesNode, percepcionItems),
+        validarPT44(nominaNode, percepcionesNode), validarPT46(nominaNode, otroPagoItems),
+        // A4 — PT47 emite VARIOS ResultadoPunto (uno por percepción que falle, + entrada
+        // resumen pass/na): se hace spread aquí. El sort estable preserva el orden de items.
+        ...validarPT47(percepcionItems, nominaReceptor),
+        // A5 — formato/catálogo del nomina12:Receptor (cuando presente → na) + PT48 presencia.
+        validarPT21(nominaReceptor), validarPT22(nominaReceptor), validarPT23(nominaReceptor),
+        validarPT28(nominaReceptor), validarPT32(nominaReceptor), validarPT33(nominaReceptor),
+        validarPT36(nominaReceptor),
+        validarPT48(percepcionItems, percepcionesNode, nominaNode),
+        // F3 · C1 — cuadre de subtotal de familia + presencia condicional (matriz 2×2).
+        validarPT41(percepcionesNode, percepcionItems),
+        validarPT42(percepcionesNode, percepcionItems),
+        // F3 · C2 — extemporaneidad de timbrado (días hábiles FechaPago→FechaTimbrado).
+        validarPT20(nominaNode, timbreNode),
+        // F3 · C3 — condicionales de aplicabilidad y dependencias. PT37 emite VARIOS (spread).
+        validarPT34(nominaReceptor), validarPT35(nominaReceptor),
+        ...validarPT37(subContratacionNodes),
+        validarPT38(nominaEmisor, nominaReceptor),
+        validarPT39(nominaEmisor, cfdiEmisor),
+    ].sort((a, b) => a.numero - b.numero);
+    // Fold único: hallazgos por severidad, na a su bucket gris, pass al conteo verde.
+    const errores = [];
+    const advertencias = [];
+    const info = [];
+    const noAplicaList = [];
+    let totalPass = 0;
+    for (const r of puntos) {
+        if (r.estado === 'fail' && r.hallazgo) {
+            (r.hallazgo.severidad === 'error' ? errores
+                : r.hallazgo.severidad === 'advertencia' ? advertencias : info).push(r.hallazgo);
+        }
+        else if (r.estado === 'na') {
+            noAplicaList.push(r);
+        }
+        else {
+            totalPass++;
+        }
+    }
+    return {
+        errores, advertencias, info,
+        totalErrores: errores.length,
+        totalAdvertencias: advertencias.length,
+        totalInfo: info.length,
+        esValido: errores.length === 0,
+        puntos,
+        noAplica: noAplicaList,
+        totalNA: noAplicaList.length,
+        totalPass,
+    };
+}
+
+modules["./validate"]=exports;}
+return modules["./validate"];})();
+
+const C='http://www.sat.gob.mx/cfd/4',N='http://www.sat.gob.mx/nomina12',T='http://www.sat.gob.mx/TimbreFiscalDigital', $=x=>document.getElementById(x), money=x=>(x/100).toLocaleString('es-MX',{style:'currency',currency:'MXN'}), children=(e,ns,n)=>[...e.children].filter(x=>x.namespaceURI===ns&&x.localName===n), one=(e,ns,n)=>{let a=children(e,ns,n);if(a.length!==1)throw Error('Se requiere un nodo '+n);return a[0]}, a=(e,k)=>{let v=e.getAttribute(k);if(!v)throw Error('Falta '+k);return v}, cents=(e,k,optional=false)=>{let v=e.getAttribute(k);if(v===null&&optional)return 0;if(!/^\d+(\.\d{1,2})?$/.test(v||''))throw Error('Importe inválido '+k);let [i,j='']=v.split('.');let n=Number(i)*100+Number(j.padEnd(2,'0'));if(!Number.isSafeInteger(n))throw Error('Importe fuera de rango');return n}, sum=(xs,fn)=>xs.reduce((s,x)=>s+fn(x),0);let records=[],groups=[],errors=[],dups=0;
+function parse(raw,name){if(/<!DOCTYPE|<!ENTITY/i.test(raw))throw Error('DTD prohibido');let doc=new DOMParser().parseFromString(raw,'application/xml'),r=doc.documentElement;if(doc.querySelector('parsererror')||r.namespaceURI!==C||r.localName!=='Comprobante'||a(r,'Version')!=='4.0')throw Error('CFDI inválido');let em=one(r,C,'Emisor'),re=one(r,C,'Receptor'),co=one(r,C,'Complemento'),n=one(co,N,'Nomina'),nr=one(n,N,'Receptor'),concept=one(one(r,C,'Conceptos'),C,'Concepto'),date=a(n,'FechaPago');if(!/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw Error('FechaPago inválida');let ps=children(n,N,'Percepciones').flatMap(x=>children(x,N,'Percepcion')),ds=children(n,N,'Deducciones').flatMap(x=>children(x,N,'Deduccion')),os=children(n,N,'OtrosPagos').flatMap(x=>children(x,N,'OtroPago')),p=sum(ps,x=>cents(x,'ImporteGravado')+cents(x,'ImporteExento')),ded=sum(ds,x=>cents(x,'Importe')),o=sum(os,x=>cents(x,'Importe')),net=cents(r,'Total'),agu=ps.filter(x=>a(x,'TipoPercepcion')==='002'),ex=sum(agu,x=>cents(x,'ImporteExento')),total=ex+sum(agu,x=>cents(x,'ImporteGravado')),issues=[];let check=(ok,msg)=>{if(!ok)issues.push(msg)};for(let [e,k,v] of [[r,'Moneda','MXN'],[r,'TipoDeComprobante','N'],[r,'Exportacion','01'],[re,'RegimenFiscalReceptor','605'],[re,'UsoCFDI','CN01'],[concept,'ClaveProdServ','84111505'],[concept,'ClaveUnidad','ACT'],[concept,'Cantidad','1'],[concept,'ObjetoImp','01'],[n,'Version','1.2']])check(e.getAttribute(k)===v,k);check(!children(r,C,'InformacionGlobal').length,'Información global');check(!concept.hasAttribute('Unidad'),'Unidad');check(p===cents(n,'TotalPercepciones',true),'TotalPercepciones');check(ded===cents(n,'TotalDeducciones',true),'TotalDeducciones');check(o===cents(n,'TotalOtrosPagos',true),'TotalOtrosPagos');check(p+o===cents(concept,'Importe')&&p+o===cents(concept,'ValorUnitario')&&p+o===cents(r,'SubTotal'),'Subtotal/Concepto');check(ded===cents(concept,'Descuento',true)&&ded===cents(r,'Descuento',true),'Descuento');check(net===p+o-ded,'Neto');let pat=a(em,'Rfc'),rfc=a(re,'Rfc'),emp=a(nr,'NumEmpleado'),uuid=children(co,T,'TimbreFiscalDigital')[0]?.getAttribute('UUID'),id=uuid?uuid.toUpperCase():pat+'|'+a(r,'Serie')+'|'+a(r,'Folio');let validation=originalEngine.ejecutarValidacion(doc); for(let pt of validation.puntos)if(pt.estado==='fail')issues.push(`PT ${pt.numero} · ${pt.hallazgo.severidad}: ${pt.hallazgo.mensaje}`);return {validation,id,pat,rfc,emp,date,p,ded,o,net,ex,total,issues,name,raw,agu:agu.length,empresa:em.getAttribute('Nombre'),nombre:re.getAttribute('Nombre'),ps:ps.map(x=>[x.getAttribute('TipoPercepcion'),x.getAttribute('Concepto'),money(cents(x,'ImporteGravado')),money(cents(x,'ImporteExento'))]),ds:ds.map(x=>[x.getAttribute('TipoDeduccion'),x.getAttribute('Concepto'),money(cents(x,'Importe'))]),os:os.map(x=>[x.getAttribute('TipoOtroPago'),x.getAttribute('Concepto'),money(cents(x,'Importe'))])};}
+function table(el,heads,rows){el.replaceChildren();for(let row of [heads,...rows]){let tr=el.insertRow();for(let v of row){let td=row===heads?document.createElement('th'):document.createElement('td');tr.append(td);td.textContent=v}}}function render(){let m=new Map();for(let r of records.filter(x=>x.agu&&x.date.startsWith('2026-'))){let k=r.pat+'|'+r.rfc+(r.rfc==='XAXX010101000'?'|'+r.emp:'');if(!m.has(k))m.set(k,{emp:r.emp,rfc:r.rfc,pat:r.pat,total:0,ex:0,ids:[],jan:false});let g=m.get(k);g.total+=r.total;g.ex+=r.ex;g.ids.push(r.id);g.jan ||= r.date.startsWith('2026-01');}groups=[...m.values()].map(g=>({...g,expected:Math.min(g.total,351930),diff:g.ex-Math.min(g.total,351930),state:g.jan?'Revisar fechas':g.ex>Math.min(g.total,351930)?'Exceso':g.ex<Math.min(g.total,351930)?'Insuficiente':'Sin diferencia'}));$('status').textContent=`${records.length} únicos · ${dups} duplicados · ${errors.length} rechazados: ${errors.join(' | ')}`;$('kpi').replaceChildren();for(let [k,v] of [['CFDI',records.length],['Trabajadores',new Set(records.map(r=>r.pat+'|'+r.rfc)).size],['Percepciones',money(sum(records,r=>r.p))],['Deducciones',money(sum(records,r=>r.ded))],['Neto',money(sum(records,r=>r.net))],['Aguinaldo',money(sum(groups,g=>g.total))],['Exceso',money(sum(groups.filter(g=>g.state==='Exceso'),g=>g.diff))]]){let div=document.createElement('div');div.textContent=k+' ';let b=document.createElement('b');b.textContent=v;div.append(b);$('kpi').append(div)}draw();drawDocs();}function drawDocs(){let q=$('searchDoc').value.toLowerCase(), st=$('docStatus').value, rr=records.filter(r=>[r.name,r.emp,r.rfc,r.id,r.nombre,r.empresa].join(' ').toLowerCase().includes(q)&&(st==='Todos'||(st==='Con hallazgos')===!!r.issues.length));table($('d'),['Estatus','UUID / ID','Fecha pago','Empresa','Empleado','RFC','Neto'],rr.map(r=>[r.issues.length?'Revisar':'Sin hallazgos observados',r.id,r.date,r.empresa,r.nombre||r.emp,r.rfc,money(r.net)]));[...$('d').rows].slice(1).forEach((tr,i)=>{tr.className='pick';tr.onclick=()=>detail(rr[i]);tr.tabIndex=0;tr.onkeydown=e=>{if(e.key==='Enter')detail(rr[i])}})}function detail(r){let d=$('detail');d.replaceChildren();let add=(tag,txt)=>{let e=document.createElement(tag);e.textContent=txt;d.append(e);return e};add('h3',r.nombre+' · '+r.emp);add('p',r.id+' | '+r.date+' | '+r.name);add('h4','45 puntos históricos y controles adicionales');add('p',r.issues.join(' · ')||'Sin hallazgos en los controles implementados');table(add('table',''),['PT','Estado','Campo','Evidencia'],r.validation.puntos.map(pt=>[pt.numero,pt.estado==='pass'?'Cumple':pt.estado==='na'?'No aplica':pt.hallazgo.severidad,pt.campo||pt.hallazgo?.campo||'',pt.motivo||pt.hallazgo?.mensaje||'']));for(let [label,heads,rows] of [['Percepciones',['Clave','Concepto','Gravado','Exento'],r.ps],['Deducciones',['Clave','Concepto','Importe'],r.ds],['Otros pagos',['Clave','Concepto','Importe'],r.os]]){add('h4',label);table(add('table',''),heads,rows)}add('p','Percepciones '+money(r.p)+' · Deducciones '+money(r.ded)+' · Otros pagos '+money(r.o)+' · Neto '+money(r.net))} $('searchDoc').oninput=drawDocs;$('docStatus').onchange=drawDocs;for(let i of [1,2])$('tab'+i).onclick=()=>{ $('fiscal').hidden=i!==1;$('technical').hidden=i!==2;for(let j of [1,2])$('tab'+j).classList.toggle('active',i===j)};function visible(){return groups.filter(g=>($('filter').value==='Todos'||g.state===$('filter').value)&&(g.emp+' '+g.rfc).toLowerCase().includes($('q').value.toLowerCase()))}function draw(){table($('t'),['Patrón','Empleado','RFC','Aguinaldo','Exento','Esperado*','Diferencia*','Diagnóstico','Evidencia'],visible().map(g=>[g.pat,g.emp,g.rfc,money(g.total),money(g.ex),g.jan?'N/D':money(g.expected),g.jan?'N/D':money(g.diff),g.state,g.ids.join('; ')]))}$('q').oninput=draw;$('filter').onchange=draw;$('clear').onclick=()=>{records=[];errors=[];dups=0;$('f').value='';render()};$('f').onchange=async()=>{let map=new Map();errors=[];dups=0;for(let f of $('f').files){try{if(f.size>1000000)throw Error('Archivo grande');let r=parse(await f.text(),f.name);if(map.has(r.id)){if(map.get(r.id).raw!==r.raw)throw Error('Identificador en conflicto');dups++;continue}map.set(r.id,r)}catch(e){errors.push(f.name+': '+e.message)}}records=[...map.values()];render()};$('export').onclick=()=>{let esc=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';let csv=[['Patron','Empleado','RFC','Total','Exento','Esperado','Diferencia','Estado','Evidencia'],...visible().map(g=>[g.pat,g.emp,g.rfc,g.total/100,g.ex/100,g.jan?'':g.expected/100,g.jan?'':g.diff/100,g.state,g.ids.join(';')])].map(r=>r.map(esc).join(',')).join('\r\n');let u=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='NominAudit.csv';a.click();URL.revokeObjectURL(u)};render();</script></html>

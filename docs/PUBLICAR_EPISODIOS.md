@@ -62,3 +62,19 @@ E01 incluye un Excel y cinco prompts. Su HTML es el ejemplo de ensayo publicado 
 Usar etiquetas `e01-v1.0.0` / `e02-v1.0.0` y títulos `Dashboard ejecutivo con IA` / `Dashboard reutilizable con IA`. Al crear estos Releases históricos, agregar `--latest=false` para conservar E03 como publicación más reciente. Antes y después, comparar los metadatos estables y las huellas de los cinco adjuntos de E03; no editar ese Release. Los contadores de descarga pueden aumentar al comprobarlo.
 
 Para el Prompt 3 de E01, adjuntar solo `laboratorio/movimientos.xlsx`; para el de E02, solo `laboratorio/movimientos.xlsx` y `laboratorio/movimientos-nuevos.xlsx`. No incluir respuestas, HTML ni resultados de Claude. El archivo inválido de E02 se reserva para las pruebas indicadas en la guía. Conservar todos los Excel, prompts, HTML, validaciones y licencias originales; solo adaptar las rutas de enlaces en las copias de orientación incluidas en los kits.
+
+## Paquetes del episodio 04
+
+E04 se importa desde los kits finales v4 mediante selección revisada: 250 XML principales, cuatro negativos, LEEME de práctica, cinco prompts, HTML de respaldo, presentación y actualización original de versiones. No subir los ZIP recibidos completos. Excluir siempre las carpetas de controles privados y QA reservado del operativo; no convertir esas evidencias en resultados de referencia públicos. El guion, instrucciones de conducción y textos promocionales tampoco forman parte de esta distribución.
+
+Las 263 fuentes seleccionadas conservan sus bytes. La carpeta del episodio usa `.gitattributes` con `* -text` para evitar conversiones de fin de línea. Las instrucciones públicas, alcance y validación de distribución son documentos añadidos; no alteran los prompts o el HTML originales. El lote v4 contiene alteraciones técnicas deliberadas. Conservar los negativos por separado y no confundir sintaxis XML con aprobación técnica o fiscal.
+
+```powershell
+python scripts/empaquetar-e04.py --output C:/ruta/nueva/e04-v1.0.0
+```
+
+Se generan `E04_Laboratorio.zip`, `E04_Prompts.zip`, `E04_NominAudit_Respaldo.zip`, `E04_Kit_Completo.zip` y `SHA256SUMS.txt`, además de un manifiesto local que no se adjunta. El kit público incluye presentación y referencias separadas; no incluye controles privados ni QA. La aplicación se identifica como respaldo, sin acreditar que sea el HTML generado durante el directo. No publicar un dictamen de versiones anteriores como validación de v4.
+
+Para el cálculo ciego del Prompt 02 adjuntar solo `laboratorio/XML/`. La especificación `00` es histórica y las correcciones de `01` prevalecen. Las referencias y los ejemplos de especificación no sustituyen el cálculo independiente. Comprobar la transmisión en el canal antes de enlazarla.
+
+Usar `e04-v1.0.0` y el título `Manos a la IA #04 — NominAudit: CFDI de nómina y aguinaldo`; aplicar el circuito de borrador, inventario, publicación y descarga independiente. Antes y después comparar los metadatos estables, hashes y etiquetas de E01–E03. La publicación de E04 no cambia sus paquetes, etiquetas, notas ni licencias.

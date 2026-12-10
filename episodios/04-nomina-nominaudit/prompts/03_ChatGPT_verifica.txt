@@ -1,0 +1,3 @@
+Audita HTML de Claude contra tus cálculos independientes y especificación histórica con correcciones. Inspecciona cada PT, clasifica implementado/parcial/ausente/no verificable, prueba en navegador lote principal y negativos, filtros, CSV, deduplicación y conflictos, fechas, centavos, seguridad y ausencia de red. Contrasta cada trabajador, no solo KPIs. Distingue ejecución de inspección. Dictamen APTO/APTO CON OBSERVACIONES/NO APTO para práctica, no producción. No modifiques HTML.
+
+V4: el lote principal incluye alteraciones técnicas deliberadas. Revisar individualmente las reglas estructurales y distinguirlas de las diferencias fiscales. No usar cifras privadas antes de la auditoría. Los XML son simulados, no timbrados auténticamente ni certificados XSD.

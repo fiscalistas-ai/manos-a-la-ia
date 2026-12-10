@@ -1,0 +1,1 @@
+Corrige exclusivamente los defectos reproducibles del dictamen de ChatGPT. Conserva versión original, entrega nueva versión y ejecuta regresión completa. No cambies XML ni cifras de referencia. Documenta pendientes y no declares controles aprobados sin evidencia.

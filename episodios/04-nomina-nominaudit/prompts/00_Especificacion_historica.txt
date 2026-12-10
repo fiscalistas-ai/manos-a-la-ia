@@ -1,0 +1,147 @@
+Construye un verificador de CFDI de Nómina (CFDI 4.0, complemento de nómina 1.2) para contadores mexicanos. Es un validador ESTRUCTURAL: lee los importes y atributos que ya vienen en el XML y los compara o cuadra. NO recalcula ISR ni juzga criterio fiscal.
+
+## Entregable
+
+- Un solo archivo HTML con CSS y JavaScript dentro. Sin backend, sin librerías externas, sin CDN y sin ninguna llamada de red: el XML se procesa en el navegador y nunca sale de él.
+- Título de la página: "NominAudit". Subtítulo: "Verificador de CFDI de Nómina (complemento nómina 1.2) · 45 validaciones".
+- Interfaz en español, responsiva, sobria. Muestra visible el aviso "100% local · Sin envío de datos".
+- Pie de página: "Herramienta de carácter general y con fines educativos · No constituye asesoría fiscal".
+
+## Flujo de la interfaz
+
+1. Zona de carga: arrastrar o seleccionar varios archivos .xml a la vez.
+2. Botón "Cargar ejemplo" que carga dos recibos sintéticos (ver sección final), para poder probar sin XML reales.
+3. Al cargar, mostrar:
+   - Cuatro indicadores: total de archivos (leídos / con error de lectura), suma de percepciones, suma de deducciones, suma de neto a pagar (atributo Total del comprobante).
+   - Filtros colapsables: año, mes, estatus, empresa, empleado, RFC, UUID, monto mínimo y monto máximo.
+   - Lista de recibos (empleado, RFC, fecha, UUID, total). Al seleccionar uno se muestra su validación y su detalle.
+   - Panel de validación del recibo seleccionado (ver "Modelo de resultado").
+   - Panel de detalle: datos de emisor y receptor, tabla de percepciones (tipo, clave, concepto, gravado, exento), tabla de deducciones, otros pagos y resumen percepciones / deducciones / neto.
+   - Botón "Limpiar todo".
+4. Un XML mal formado no debe tronar la página: se lista como "error de lectura" y se sigue con los demás.
+
+## Cómo leer el XML (aquí es donde suelen equivocarse)
+
+- Usa DOMParser y localiza los nodos por `localName`, ignorando el prefijo (`cfdi:`, `nomina12:`, `tfd:`).
+- Hay DOS nodos Emisor y DOS nodos Receptor: los del CFDI (hijos de Comprobante) y los del complemento (hijos de Nomina). Distínguelos por su nodo padre. En adelante: "Emisor CFDI", "Receptor CFDI", "Emisor nómina", "Receptor nómina".
+- `Percepciones` (contenedor con subtotales) y `Percepcion` (cada partida) son nodos distintos. Lo mismo `Deducciones`/`Deduccion` y `OtrosPagos`/`OtroPago`.
+- `TotalPercepciones`, `TotalDeducciones` y `TotalOtrosPagos` son atributos del nodo `Nomina`. `TotalSueldos`, `TotalGravado`, `TotalExento`, `TotalSeparacionIndemnizacion` y `TotalJubilacionPensionRetiro` son del nodo `Percepciones`. `TotalOtrasDeducciones` y `TotalImpuestosRetenidos` son del nodo `Deducciones`.
+- El atributo de antigüedad se llama `Antigüedad`, con diéresis.
+- El importe de cada percepción es `ImporteGravado + ImporteExento`.
+- UUID y `FechaTimbrado` salen del nodo `TimbreFiscalDigital`. `FechaPago` sale de `Nomina`.
+- Atributo numérico ausente o no numérico vale 0. Todos los cuadres aritméticos usan tolerancia de un centavo: cuadra si |a − b| ≤ 0.01.
+- Los catálogos se comparan como texto exacto, sin convertir a número ("01" no es "1").
+
+## Modelo de resultado
+
+Cada punto de validación (PT) devuelve uno de tres estados:
+
+- **Cumple**: la regla aplica y se cumple.
+- **Hallazgo**: la regla aplica y no se cumple. Lleva severidad ERROR, ADVERTENCIA o INFO, el campo y un mensaje claro que diga qué se esperaba y qué se encontró.
+- **No aplica**: la condición para evaluar la regla no se da. Se muestra en gris con su motivo. No cuenta como cumplido ni como hallazgo.
+
+El panel muestra el encabezado "Validación SAT — 45 validaciones" con cuatro contadores (errores, advertencias, info, no aplica), luego los hallazgos ordenados por severidad y al final los "no aplica". Cada renglón lleva "PT n", el campo y el mensaje. Si no hay hallazgos: "Sin hallazgos: cumple las N validaciones aplicables · M no aplican". Un recibo es válido si tiene cero errores. Escribe cada regla como una función pura separada de la interfaz.
+
+## Las 45 validaciones
+
+Conserva esta numeración (hay huecos a propósito). Severidad entre paréntesis.
+
+**Comprobante, Emisor y Receptor CFDI**
+- PT 1 (ERROR): Comprobante.Moneda = "MXN".
+- PT 2 (ERROR): Comprobante.TipoDeComprobante = "N".
+- PT 3 (ERROR): Comprobante.Exportacion = "01".
+- PT 4 (ERROR): no debe existir el nodo InformacionGlobal.
+- PT 5 (ERROR): si el RFC del Emisor CFDI tiene 12 caracteres, el Emisor nómina no debe traer Curp; si tiene 13, debe traerla. Otra longitud: cumple.
+- PT 7 (ERROR): si el RFC del Receptor CFDI es "XAXX010101000", el Receptor nómina debe traer Curp. Si el RFC no es genérico: no aplica.
+- PT 8 (ERROR): Receptor CFDI RegimenFiscalReceptor = "605".
+- PT 9 (ERROR): Receptor CFDI UsoCFDI = "CN01".
+- PT 15 (ERROR): si existe CfdiRelacionados debe traer TipoRelacion, al menos un CfdiRelacionado, y cada uno con UUID. Si el nodo no existe: no aplica.
+
+**Concepto**
+- PT 10 (ERROR): ClaveProdServ = "84111505".
+- PT 11 (ERROR): ClaveUnidad = "ACT" y el concepto no trae el atributo Unidad.
+- PT 12 (ERROR): Cantidad = "1" como texto exacto ("1.0", "01" o "1.00" son hallazgo).
+- PT 13 (ADVERTENCIA): Descripcion = "Pago de nómina", comparando sin acentos, sin mayúsculas y sin espacios sobrantes.
+- PT 16 (ERROR): Concepto.Importe = TotalPercepciones + TotalOtrosPagos.
+- PT 17 (ERROR): Concepto.Descuento = TotalDeducciones.
+- PT 18 (ERROR): ObjetoImp = "01".
+- PT 19 (ERROR): el concepto no debe tener nodos hijos Impuestos, CuentaPredial, InformacionAduanera ni ComplementoConcepto.
+
+**Timbrado**
+- PT 20: cuenta los días hábiles entre FechaPago y FechaTimbrado (desde el día siguiente al pago hasta el día de timbrado, inclusive). Trabaja con fechas de calendario en UTC, ignorando la hora. Días inhábiles: sábados, domingos y los festivos del Art. 74 de la LFT calculados por año: 1 de enero, primer lunes de febrero, tercer lunes de marzo, 1 de mayo, 16 de septiembre, tercer lunes de noviembre, 25 de diciembre y 1 de octubre en años de transmisión del Poder Ejecutivo (2024, 2030, 2036…). Resultado: 0 días (o timbrado antes del pago) cumple; de 1 a 11 días es INFO ("timbrado n días hábiles después de la fecha de pago"); más de 11 es ADVERTENCIA (excede el plazo máximo de la Regla 2.7.5.1 de la RMF). Si falta alguna fecha: cumple.
+
+**Receptor nómina: formato y catálogos**
+- PT 21 (ADVERTENCIA): NumSeguridadSocial con 11 dígitos exactos. Ausente: no aplica.
+- PT 22 (ADVERTENCIA): FechaInicioRelLaboral con formato AAAA-MM-DD. Ausente: no aplica.
+- PT 23 (INFO): Antigüedad con formato PnW o PnYnMnD (al menos un componente). Ausente: no aplica.
+- PT 24 (ADVERTENCIA): Sindicalizado es "Sí" o "No". Ausente: no aplica.
+- PT 25 (ERROR): TipoContrato en catálogo: 01 a 10 y 99. Ausente: hallazgo.
+- PT 26 (ADVERTENCIA): TipoJornada en catálogo: 01 a 08 y 99. Ausente: no aplica.
+- PT 27 (ERROR): TipoRegimen en catálogo: 02 a 13 y 99 (el "01" no existe). Ausente: hallazgo.
+- PT 28 (ADVERTENCIA): NumEmpleado de 1 a 15 caracteres. Ausente: no aplica.
+- PT 30 (ADVERTENCIA): RiesgoPuesto en catálogo: "1" a "5" y "99" (un solo dígito, no "01"). Ausente: no aplica.
+- PT 31 (ERROR): PeriodicidadPago en catálogo: 01 a 10 y 99. Ausente: hallazgo.
+- PT 32 (ADVERTENCIA): Banco en el catálogo c_Banco (lista abajo). Ausente: no aplica.
+- PT 33 (ADVERTENCIA): CuentaBancaria con longitud de 10, 11, 15, 16 o 18. Ausente: no aplica.
+- PT 36 (ADVERTENCIA): ClaveEntFed dentro de las 32 entidades de México (lista abajo). Ausente: hallazgo ("es obligatorio").
+
+**Receptor y Emisor nómina: dependencias**
+- PT 34 (ERROR): SalarioBaseCotApor presente y no vacío cuando TipoRegimen = "02". Otro régimen: no aplica.
+- PT 35 (ERROR): SalarioDiarioIntegrado presente y no vacío cuando TipoRegimen = "02". Otro régimen: no aplica.
+- PT 37 (ERROR): por cada nodo SubContratacion, RfcLabora no vacío y PorcentajeTiempo numérico. Un hallazgo por cada nodo que falle. Sin nodos: no aplica.
+- PT 38 (ERROR): si el Emisor nómina trae RegistroPatronal, el Receptor nómina debe traer NumSeguridadSocial, FechaInicioRelLaboral, Antigüedad, RiesgoPuesto y SalarioDiarioIntegrado. Un solo hallazgo que liste todos los faltantes. Sin RegistroPatronal: no aplica.
+- PT 39: RfcPatronOrigen del Emisor nómina. Ausente: no aplica. Presente pero vacío: ERROR. Igual al RFC del Emisor CFDI: ADVERTENCIA. Distinto: cumple.
+
+**Cuadres de percepciones, deducciones y otros pagos**
+
+Salvo donde se indique "no aplica", un cuadre siempre da cumple o hallazgo: si falta un nodo o un atributo, su valor es 0.
+
+Familias de TipoPercepcion: separación = 022, 023, 025; jubilación = 039, 044, 051, 052, 053; sueldo = todas las demás.
+
+- PT 40 (ADVERTENCIA): TotalSueldos = suma de (gravado + exento) de las percepciones de la familia sueldo.
+- PT 41 y PT 42: mismo esquema para TotalSeparacionIndemnizacion (familia separación) y TotalJubilacionPensionRetiro (familia jubilación). Se evalúa si hay partidas de la familia y si el atributo del subtotal está presente (un "0.00" declarado cuenta como presente):
+  - hay partidas y hay subtotal: deben cuadrar; si no, ADVERTENCIA.
+  - hay partidas y no hay subtotal: ERROR.
+  - no hay partidas y sí hay subtotal: ADVERTENCIA (subtotal sin respaldo).
+  - ninguno de los dos: no aplica.
+- PT 43 (ERROR): TotalGravado = suma de ImporteGravado de todas las percepciones, y TotalExento = suma de ImporteExento. Un solo hallazgo: revisa primero el gravado y, si cuadra, el exento.
+- PT 44 (ERROR): TotalPercepciones = TotalSueldos + TotalSeparacionIndemnizacion + TotalJubilacionPensionRetiro.
+- PT 45 (ERROR): TotalDeducciones = TotalOtrasDeducciones + TotalImpuestosRetenidos. Sin nodo Deducciones: no aplica.
+- PT 46 (ADVERTENCIA): TotalOtrosPagos = suma de Importe de los nodos OtroPago.
+- PT 47: clasificación de cada percepción. Revisa cada partida en este orden y detente en la primera regla que falle (máximo un hallazgo por partida):
+  1. TipoPercepcion fuera del catálogo (lista abajo): ERROR.
+  2. ImporteGravado e ImporteExento ambos en cero: ERROR.
+  3. TipoPercepcion "038" con ImporteExento mayor a cero: ERROR.
+  4. Solo si TipoRegimen = "02": clave de solo gravado (001, 009, 010, 013, 028, 038, 046, 049, 051, 054) con exento mayor a cero, o clave de solo exento (027) con gravado mayor a cero: ADVERTENCIA ("revisar contra el Apéndice 6 de la Guía de llenado").
+
+  Si el régimen no es "02", agrega además un renglón "no aplica" para la regla 4 (cuenta en el contador de no aplica). Si el régimen es "02" y ninguna partida falla: cumple.
+- PT 48 (ERROR): si el recibo no tiene ninguna partida Percepcion, no debe existir el nodo Percepciones ni el atributo TotalPercepciones. Si hay partidas: cumple.
+
+PT 37 y PT 47 pueden producir varios hallazgos, pero cada uno cuenta como un solo punto: el total siempre es 45. Los contadores de errores, advertencias e info cuentan hallazgos.
+
+## Catálogos
+
+No los completes ni los corrijas de memoria; usa exactamente estas listas.
+
+- c_TipoPercepcion: 001, 002, 003, 004, 005, 006, 009, 010, 011, 012, 013, 014, 015, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032, 033, 034, 035, 036, 037, 038, 039, 044, 045, 046, 047, 048, 049, 050, 051, 052, 053, 054, 055, 056.
+- ClaveEntFed: AGU, BCN, BCS, CAM, CHP, CHH, COA, COL, CMX, DUR, GUA, GRO, HID, JAL, MEX, MIC, MOR, NAY, NLE, OAX, PUE, QUE, ROO, SLP, SIN, SON, TAB, TAM, TLA, VER, YUC, ZAC.
+- c_Banco: 002, 006, 009, 012, 014, 019, 021, 030, 032, 036, 037, 042, 044, 058, 059, 060, 062, 072, 102, 103, 106, 108, 110, 112, 113, 116, 124, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 143, 145, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 166, 168, 600, 601, 602, 605, 606, 607, 608, 610, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 626, 627, 628, 629, 630, 631, 632, 633, 634, 636, 637, 638, 640, 642, 646, 647, 648, 649, 651, 652, 653, 655, 656, 659, 670, 901, 902.
+
+## Recibos de ejemplo
+
+El botón "Cargar ejemplo" carga dos CFDI de nómina sintéticos, con datos claramente ficticios (emisor "EMPRESA DEMO SA DE CV", RFC DEM010101AB1; nombres, CURP y NSS inventados):
+
+1. Un recibo correcto: régimen 02, con RegistroPatronal y todos los datos del trabajador, todos los totales cuadrados, FechaPago 2026-03-13 y FechaTimbrado 2026-03-13T10:00:00. Entre sus percepciones lleva sueldo (001, todo gravado) y horas extra (019, una parte gravada y otra exenta).
+2. El mismo recibo con otro UUID y otros datos de identidad del empleado (nombre, RFC, CURP, NSS). Fuera de eso cambia únicamente estos cinco atributos; no agregues ni quites partidas y no toques ningún otro total:
+   - UsoCFDI "G03" en lugar de "CN01" (PT 9).
+   - Cantidad "1.00" en lugar de "1" (PT 12).
+   - TotalGravado del nodo Percepciones con 100 pesos de más (PT 43).
+   - La partida de horas extra cambia su TipoPercepcion de "019" a "038", con los mismos importes (PT 47).
+   - FechaTimbrado 2026-04-15T10:00:00 (PT 20).
+
+Resultado que debe verse en pantalla, y que es el criterio de aceptación:
+
+- Ejemplo 1: 0 errores, 0 advertencias, 0 info.
+- Ejemplo 2: 4 errores (PT 9, PT 12, PT 43, PT 47), 1 advertencia (PT 20), 0 info.
+
+Si los ejemplos no dan esos contadores, corrige antes de entregar.
