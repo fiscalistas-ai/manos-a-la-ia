@@ -6,7 +6,7 @@
 
 ## Descargas del episodio 02 · v1.0.0
 
-[Release e02-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) · **Dashboard reutilizable con IA**
+[Release e02-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) · **Manos a la IA #02 — Dashboard reutilizable con IA**
 
 | Paquete | Descarga directa |
 |---|---|

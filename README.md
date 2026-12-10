@@ -12,7 +12,7 @@ Biblioteca pública de laboratorios de [Fiscalistas.AI](https://fiscalistas.ai/)
 |---|---|---|---|
 | 01 · 18 nov 2026 | Visualizar: de Excel a dashboard | [Práctica](episodios/01-dashboard/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) | [Transmisión](https://www.youtube.com/live/44lfNpzv--E) |
 | 02 · 25 nov 2026 | Reutilizar: dashboard con nuevas cargas | [Práctica](episodios/02-dashboard-reutilizable/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) | [Transmisión](https://youtube.com/live/XhJnVCZx3W8) |
-| 03 · 2 dic 2026 | Conciliar: CFDI y bancos desde XML y PDF | [Práctica](episodios/03-conciliador-cfdi/) | [Transmisión](https://www.youtube.com/watch?v=k7be1WfqVa4) |
+| 03 · 2 dic 2026 | Conciliar: CFDI y bancos desde XML y PDF | [Práctica](episodios/03-conciliador-cfdi/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e03-v1.0.0) | [Transmisión](https://www.youtube.com/watch?v=k7be1WfqVa4) |
 | 04 · 9 dic 2026 | Analizar: XML de nómina y aguinaldo | [Práctica](episodios/04-nomina-nominaudit/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e04-v1.0.0) | [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk) |
 
 Fechas futuras sujetas a confirmación. Los materiales se publican después de revisarlos.
@@ -28,7 +28,7 @@ Elige un episodio. Descarga sus fuentes, construye con los prompts, verifica en 
 
 ## Descargas del episodio 01 · v1.0.0
 
-[Release e01-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) · **Dashboard ejecutivo con IA**
+[Release e01-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) · **Manos a la IA #01 — Dashboard ejecutivo con IA**
 
 | Paquete | Descarga directa |
 |---|---|
@@ -44,7 +44,7 @@ El HTML de E01 es el ejemplo de ensayo publicado como respaldo; no se afirma que
 
 ## Descargas del episodio 02 · v1.0.0
 
-[Release e02-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) · **Dashboard reutilizable con IA**
+[Release e02-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) · **Manos a la IA #02 — Dashboard reutilizable con IA**
 
 | Paquete | Descarga directa |
 |---|---|

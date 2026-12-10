@@ -78,3 +78,11 @@ Se generan `E04_Laboratorio.zip`, `E04_Prompts.zip`, `E04_NominAudit_Respaldo.zi
 Para el cálculo ciego del Prompt 02 adjuntar solo `laboratorio/XML/`. La especificación `00` es histórica y las correcciones de `01` prevalecen. Las referencias y los ejemplos de especificación no sustituyen el cálculo independiente. Comprobar la transmisión en el canal antes de enlazarla.
 
 Usar `e04-v1.0.0` y el título `Manos a la IA #04 — NominAudit: CFDI de nómina y aguinaldo`; aplicar el circuito de borrador, inventario, publicación y descarga independiente. Antes y después comparar los metadatos estables, hashes y etiquetas de E01–E03. La publicación de E04 no cambia sus paquetes, etiquetas, notas ni licencias.
+
+## Formato editorial común de los Releases
+
+Usar el título `Manos a la IA #NN — Tema`. No repetirlo como H1 dentro de las notas: GitHub ya lo muestra. Comenzar las notas con el enlace «Transmisión», la fecha de la sesión y Fiscalistas.AI, seguidos de una introducción breve.
+
+Mantener estos apartados y su orden: `Descargas` (tabla `Archivo | Contenido`, cinco adjuntos con enlaces directos), `Cómo usar`, `Procedencia de la aplicación`, `Auditoría independiente`, `Alcance y validación`, `Licencia` y `Documentación`. Conservar los matices y limitaciones propios del episodio; uniformar el diseño no convierte un respaldo en aplicación de la sesión en vivo.
+
+El catálogo principal debe incluir para cada episodio publicado «Práctica · Release» y «Transmisión». Revisar tanto la existencia de los enlaces como la presencia de los tres accesos en cada fila. Las correcciones editoriales de títulos y notas no requieren regenerar paquetes, modificar etiquetas ni cambiar hashes.

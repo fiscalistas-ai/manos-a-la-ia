@@ -5,7 +5,7 @@
 
 ## Descargas del episodio 01 · v1.0.0
 
-[Release e01-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) · **Dashboard ejecutivo con IA**
+[Release e01-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) · **Manos a la IA #01 — Dashboard ejecutivo con IA**
 
 | Paquete | Descarga directa |
 |---|---|

@@ -4,8 +4,8 @@
 
 | Episodio | Release | Estado | Commit de la etiqueta |
 |---|---|---|---|
-| 01 | [Dashboard ejecutivo con IA](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) | Publicado | `fe4894200699170ec363cafcf0118aefcc886e66` |
-| 02 | [Dashboard reutilizable con IA](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) | Publicado | `fe4894200699170ec363cafcf0118aefcc886e66` |
+| 01 | [Manos a la IA #01 — Dashboard ejecutivo con IA](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) | Publicado | `fe4894200699170ec363cafcf0118aefcc886e66` |
+| 02 | [Manos a la IA #02 — Dashboard reutilizable con IA](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) | Publicado | `fe4894200699170ec363cafcf0118aefcc886e66` |
 | 03 | [Manos a la IA #03 — Conciliador CFDI y bancos](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e03-v1.0.0) | Notas y README actualizados; adjuntos intactos | `2fd00b3b79c944186718d925fc2c625a31aa6e4e` |
 | 04 | [Manos a la IA #04 — NominAudit: CFDI de nómina y aguinaldo](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e04-v1.0.0) | Publicado; cinco adjuntos verificados | `6da1f04626d124f53f963a0b6ee916f473f04c77` |
 
@@ -189,3 +189,13 @@ Esta ejecución verifica publicación, distribución, integridad y conservación
 Se incorporaron el Release, video, inventario, cinco adjuntos, hashes, commits, exclusiones y comprobaciones de E04. Las quince filas originales de hashes de E01–E03 se conservaron íntegramente y se añadieron las cinco de E04. El informe ahora reúne cuatro Releases y veinte adjuntos. Los resultados históricos de cada publicación permanecen identificados por etapa; no se presentan como un nuevo ensayo funcional.
 
 Esta actualización documental mantiene la URL del informe y su enlace desde el README principal. No regenera ni modifica paquetes, notas de Release, etiquetas o archivos SHA256SUMS. La evidencia local de E04 se conserva junto a sus paquetes: `FUENTES_IMPORTADAS.json`, `MANIFIESTO.json`, `VERIFICACION_PREVIA.json`, `VERIFICACION_PUBLICA.json` y `VERIFICACION_DESCARGAS.json`.
+
+## Uniformidad editorial de las cuatro publicaciones
+
+Se añadió al catálogo principal el enlace del Release E03, que ya existía pero no aparecía junto a «Práctica». Los cuatro episodios muestran ahora «Práctica · Release» y «Transmisión».
+
+Los títulos de los Releases siguen `Manos a la IA #NN — Tema`. Sus notas usan el mismo orden: transmisión y fecha de sesión, presentación breve, Descargas (tabla de cinco archivos con enlaces directos), Cómo usar, Procedencia de la aplicación, Auditoría independiente, Alcance y validación, Licencia y Documentación. Se eliminó el título duplicado dentro del cuerpo, pues GitHub ya muestra el título del Release.
+
+La uniformidad es de presentación; no equipara las aplicaciones: E01 conserva el ejemplo de ensayo, E02 la versión de la sesión en vivo, E03 el respaldo previo y E04 el respaldo suministrado en los kits v4. Se mantienen las advertencias y limitaciones específicas. Las notas de los cuatro Releases y los títulos de E01/E02 se actualizaron deliberadamente como cambios editoriales; las afirmaciones de conservación de notas de apartados anteriores corresponden a sus etapas históricas.
+
+No se renombraron ni reemplazaron adjuntos. Los veinte archivos conservan identificadores, tamaños y SHA-256; las cuatro etiquetas siguen apuntando a los mismos commits de materiales. Las tablas de hashes y las licencias permanecen intactas. Esta corrección no supone nuevas pruebas funcionales de las aplicaciones.
