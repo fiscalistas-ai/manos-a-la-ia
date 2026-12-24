@@ -13,7 +13,8 @@ Biblioteca pública de laboratorios de [Fiscalistas.AI](https://fiscalistas.ai/)
 | 01 · 18 nov 2026 | Visualizar: de Excel a dashboard | [Práctica](episodios/01-dashboard/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e01-v1.0.0) | [Transmisión](https://www.youtube.com/live/44lfNpzv--E) |
 | 02 · 25 nov 2026 | Reutilizar: dashboard con nuevas cargas | [Práctica](episodios/02-dashboard-reutilizable/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) | [Transmisión](https://youtube.com/live/XhJnVCZx3W8) |
 | 03 · 2 dic 2026 | Conciliar: CFDI y bancos desde XML y PDF | [Práctica](episodios/03-conciliador-cfdi/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e03-v1.0.0) | [Transmisión](https://www.youtube.com/watch?v=k7be1WfqVa4) |
-| 04 · 9 dic 2026 | Analizar: XML de nómina y aguinaldo | [Práctica](episodios/04-nomina-nominaudit/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e04-v1.0.0) | [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk) |
+| 04 · 9 dic 2026 | Analizar: XML de nómina y aguinaldo | [Práctica](episodios/04-nomina-nominaudit/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e04-v1.0.0) | [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk) | 
+| 06 · 23 dic 2026 | Construir: IVA Workpaper con criterio fiscal | [Práctica y descargas](episodios/06-iva-workpaper/) | [Transmisión](https://www.youtube.com/live/v79uMF6q-KE) |
 
 Fechas futuras sujetas a confirmación. Los materiales se publican después de revisarlos.
 
@@ -91,6 +92,20 @@ Extrae todo el paquete. Para la auditoría independiente del Prompt 03 adjunta �
 Para el cálculo ciego del Prompt 02 de E04, usa únicamente los 250 XML principales; no adjuntes el kit completo, la aplicación, la presentación ni referencias. Los negativos se prueban por separado. El HTML se identifica como respaldo y se conserva intacto. [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk).
 
 [Informe de publicación del episodio 04](docs/INFORME_PUBLICACION_E04.md): fuentes seleccionadas, exclusiones, hashes y pruebas realizadas.
+
+## Descargas del episodio 06 · v1.0.0
+
+**Manos a la IA #06 — IVA Workpaper: construcción en vivo**
+
+| Paquete | Descarga directa |
+|---|---|
+| Laboratorio principal y paquete para cálculo ciego | [E06_Laboratorio.zip](episodios/06-iva-workpaper/descargas/E06_Laboratorio.zip?raw=true) |
+| Especificación fiscal, cinco prompts y dependencias | [E06_Prompts.zip](episodios/06-iva-workpaper/descargas/E06_Prompts.zip?raw=true) |
+| IVA Workpaper 2.1 de respaldo y laboratorio secundario | [E06_IVA_Workpaper_Respaldo.zip](episodios/06-iva-workpaper/descargas/E06_IVA_Workpaper_Respaldo.zip?raw=true) |
+| Kit completo público (incluye presentación) | [E06_Kit_Completo.zip](episodios/06-iva-workpaper/descargas/E06_Kit_Completo.zip?raw=true) |
+| Huellas SHA-256 | [SHA256SUMS.txt](episodios/06-iva-workpaper/descargas/SHA256SUMS.txt) |
+
+Para el cálculo ciego, utiliza únicamente el paquete de insumos del laboratorio y el prompt 02. El respaldo no es la aplicación construida en directo y no es apto para el cierre fiscal real. [Práctica](episodios/06-iva-workpaper/) · [Transmisión](https://www.youtube.com/live/v79uMF6q-KE).
 
 ## Alcance y privacidad
 
