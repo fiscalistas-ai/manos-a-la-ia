@@ -8,13 +8,16 @@ Continuación del episodio 05 (criterio antes del código). Los archivos origina
 Todos los CFDI, cuentas y nombres del laboratorio son ficticios. PDF del formato de laboratorio, no estados de cuenta reales. Los criterios técnicos no sustituyen la validación legal vigente ni el juicio profesional. Licencia de los materiales pendiente de definición; las dependencias mantienen sus licencias.
 
 ## Descargas — v1.0.0
+
+[Release e06-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e06-v1.0.0)
+
 | Paquete | Descarga |
 |---|---|
-| Laboratorio principal: 262 XML, 2 PDF, 7 auxiliares y paquete de cálculo ciego | [E06_Laboratorio.zip](descargas/E06_Laboratorio.zip?raw=true) |
-| Especificación, cinco prompts y bibliotecas | [E06_Prompts.zip](descargas/E06_Prompts.zip?raw=true) |
-| Respaldo congelado y laboratorio secundario (151 XML) | [E06_IVA_Workpaper_Respaldo.zip](descargas/E06_IVA_Workpaper_Respaldo.zip?raw=true) |
-| Kit completo, incluyendo presentación PDF y PPTX | [E06_Kit_Completo.zip](descargas/E06_Kit_Completo.zip?raw=true) |
-| Huellas SHA-256 | [SHA256SUMS.txt](descargas/SHA256SUMS.txt) |
+| Laboratorio principal: 262 XML, 2 PDF, 7 auxiliares y paquete de cálculo ciego | [E06_Laboratorio.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.0/E06_Laboratorio.zip) |
+| Especificación, cinco prompts y bibliotecas | [E06_Prompts.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.0/E06_Prompts.zip) |
+| Respaldo congelado y laboratorio secundario (151 XML) | [E06_IVA_Workpaper_Respaldo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.0/E06_IVA_Workpaper_Respaldo.zip) |
+| Kit completo, incluyendo presentación PDF y PPTX | [E06_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.0/E06_Kit_Completo.zip) |
+| Huellas SHA-256 | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.0/SHA256SUMS.txt) |
 
 ## Video
 - Episodio 05 (antecedente): [Criterio antes del código](https://www.youtube.com/live/6wv8K1WqKfM).

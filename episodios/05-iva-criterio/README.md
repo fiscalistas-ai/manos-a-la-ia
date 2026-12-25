@@ -10,12 +10,15 @@ En esta primera sesión se discutieron el IVA trasladado y acreditable, los comp
 
 ## Descargas — v1.0.0
 
+[Release e05-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e05-v1.0.0)
+
+
 | Material | Descarga |
 |---|---|
-| Laboratorio interactivo sin conexión: cinco casos y código HTML | [E05_Laboratorio.zip](descargas/E05_Laboratorio.zip?raw=true) |
-| Presentación histórica de la sesión (PDF) | [E05_Presentacion_Final_Criterio_y_Caso.pdf](descargas/E05_Presentacion_Final_Criterio_y_Caso.pdf?raw=true) |
+| Laboratorio interactivo sin conexión: cinco casos y código HTML | [E05_Laboratorio.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e05-v1.0.0/E05_Laboratorio.zip) |
+| Presentación histórica de la sesión (PDF) | [E05_Presentacion_Final_Criterio_y_Caso.pdf](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e05-v1.0.0/E05_Presentacion_Final_Criterio_y_Caso.pdf) |
 | Precisiones posteriores y alcance | [Precisiones.md](Precisiones.md) |
-| Huellas SHA-256 | [SHA256SUMS.txt](descargas/SHA256SUMS.txt) |
+| Huellas SHA-256 | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e05-v1.0.0/SHA256SUMS.txt) |
 
 Extrae el laboratorio y abre index.html con tu navegador. Elige una respuesta por caso y revisa la explicación. El laboratorio contiene las respuestas didácticas; no es un ejercicio de auditoría ciega ni calcula una declaración.
 
