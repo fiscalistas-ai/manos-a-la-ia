@@ -14,6 +14,7 @@ Biblioteca pública de laboratorios de [Fiscalistas.AI](https://fiscalistas.ai/)
 | 02 · 25 nov 2026 | Reutilizar: dashboard con nuevas cargas | [Práctica](episodios/02-dashboard-reutilizable/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e02-v1.0.0) | [Transmisión](https://youtube.com/live/XhJnVCZx3W8) |
 | 03 · 2 dic 2026 | Conciliar: CFDI y bancos desde XML y PDF | [Práctica](episodios/03-conciliador-cfdi/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e03-v1.0.0) | [Transmisión](https://www.youtube.com/watch?v=k7be1WfqVa4) |
 | 04 · 9 dic 2026 | Analizar: XML de nómina y aguinaldo | [Práctica](episodios/04-nomina-nominaudit/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e04-v1.0.0) | [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk) | 
+| 05 · 16 dic 2026 | Decidir: criterio fiscal del IVA antes del código | [Práctica y descargas](episodios/05-iva-criterio/) · [Lab interactivo](https://fiscalistas.ai/labs/iva-criterio/) | [Transmisión](https://www.youtube.com/live/6wv8K1WqKfM) |
 | 06 · 23 dic 2026 | Construir: IVA Workpaper con criterio fiscal | [Práctica y descargas](episodios/06-iva-workpaper/) | [Transmisión](https://www.youtube.com/live/v79uMF6q-KE) |
 
 Fechas futuras sujetas a confirmación. Los materiales se publican después de revisarlos.
@@ -92,6 +93,19 @@ Extrae todo el paquete. Para la auditoría independiente del Prompt 03 adjunta �
 Para el cálculo ciego del Prompt 02 de E04, usa únicamente los 250 XML principales; no adjuntes el kit completo, la aplicación, la presentación ni referencias. Los negativos se prueban por separado. El HTML se identifica como respaldo y se conserva intacto. [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk).
 
 [Informe de publicación del episodio 04](docs/INFORME_PUBLICACION_E04.md): fuentes seleccionadas, exclusiones, hashes y pruebas realizadas.
+
+## Descargas del episodio 05 · v1.0.0
+
+**Manos a la IA #05 — ¿Le confiarías tu IVA a la IA?**
+
+| Material | Descarga directa |
+|---|---|
+| Laboratorio interactivo sin conexión, cinco casos | [E05_Laboratorio.zip](episodios/05-iva-criterio/descargas/E05_Laboratorio.zip?raw=true) |
+| Presentación histórica (PDF) | [E05_Presentacion_Final_Criterio_y_Caso.pdf](episodios/05-iva-criterio/descargas/E05_Presentacion_Final_Criterio_y_Caso.pdf?raw=true) |
+| Precisiones y alcance | [Precisiones.md](episodios/05-iva-criterio/Precisiones.md) |
+| Huellas SHA-256 | [SHA256SUMS.txt](episodios/05-iva-criterio/descargas/SHA256SUMS.txt) |
+
+Esta sesión se dedicó al criterio fiscal. La versión interactiva es un complemento educativo posterior; la construcción de la herramienta se desarrolla en el episodio 06. [Practicar en línea](https://fiscalistas.ai/labs/iva-criterio/) · [Transmisión](https://www.youtube.com/live/6wv8K1WqKfM).
 
 ## Descargas del episodio 06 · v1.0.0
 
