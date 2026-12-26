@@ -1,10 +1,10 @@
-# 05 · Claude agrega el criterio del fiscalista (segunda instrucción, en vivo)
+# 05 · Claude agrega el criterio del fiscalista (segunda instrucción)
 
-**Dónde se ejecuta:** en la misma sesión de Claude Code de la construcción, dentro de `C:\ManosIA\E05_vivo`, después de la demostración y del experimento del complemento faltante. No cierres Claude Code antes de pegarla.
-**Qué pide:** un apartado «Criterio del fiscalista» para un solo caso: la factura PPD recibida, pagada por transferencia y sin complemento de pago. Es el caso de la sesión 1.
+**Dónde se ejecuta:** en la misma sesión de Claude Code en la que se construyó la aplicación con el prompt 01, sin cerrarla.
+**Qué pide:** un apartado «Criterio del fiscalista» para un solo caso: la factura PPD recibida, pagada por transferencia y sin complemento de pago. Es el caso del episodio 05.
 **Qué no es:** no es una regla fiscal autorizada. Es una política parametrizable: la herramienta reserva por omisión y registra la decisión del fiscalista, con su motivo. Registrar una decisión no la vuelve correcta: la deja documentada.
-**Ninguna versión anterior lo tiene:** ni la 1.0 ni la 2.1 permiten liberar este caso; las dos lo dejan como pendiente.
-**Este archivo no va en la carpeta aislada.** Ábrelo en el Bloc de notas desde aquí y pega solo el bloque.
+**La aplicación de respaldo no lo tiene:** la versión 2.1 deja este caso como pendiente y no permite liberarlo.
+**Este archivo no se copia a la carpeta de trabajo.** Se pega solo el bloque.
 
 ---
 
@@ -55,16 +55,19 @@ Al terminar, dime en tres líneas qué funciona, qué no probaste y qué decidis
 
 ---
 
-## Qué revisar al aire (el desarrollador calculó estas referencias aparte; no las digas como «la respuesta correcta»)
+## Cómo probarlo
 
-Con la copia del laboratorio sin el complemento (`C:\ManosIA\E05_caso_sin_REP\XML`):
+1. Haz una copia de `Laboratorio/XML` y borra de la copia el archivo `85BCF3F7-E322-5F58-BD34-4C2E7B112DE2.xml`. Es el complemento de pago de la factura PPD P13-1493. No modifiques el laboratorio original.
+2. Carga los XML de la copia con los mismos PDF y auxiliares, y abre «Criterio del fiscalista».
 
 | Momento | Qué debe verse |
 |---|---|
 | Sin decisión | Una partida: factura P13-1493, retiro de $80,888.99 del 7 de noviembre, IVA $11,157.10 reservado |
+| Al decidir sin escribir motivo | La decisión no se aplica |
 | Con la decisión de acreditar | El IVA acreditable sube $11,157.10 y el hallazgo por el complemento faltante sigue visible |
+| Al revertir | Todo regresa al estado sin decisión |
 | Con el laboratorio completo | Ninguna partida en el apartado |
 
-Las cantidades a cargo de referencia están en `06_CONTROL_PRIVADO\Cifras_de_Control\Cifras_de_Control_V21_por_vista.md`.
+Los importes de la tabla son datos del propio laboratorio (la factura y su pago), no resultados esperados de la determinación.
 
-Si la segunda instrucción no termina a tiempo, o el resultado no es el esperado, se dice tal cual: «esto es lo que alcanzó a construir» o «esto es un hallazgo». No se sustituye por otra versión: el respaldo 2.1 no tiene este apartado.
+Cada construcción es distinta: si la aplicación hace otra cosa, anótalo como hallazgo en lugar de ajustarla para que coincida.

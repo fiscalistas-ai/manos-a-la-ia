@@ -15,7 +15,7 @@ Biblioteca pública de laboratorios de [Fiscalistas.AI](https://fiscalistas.ai/)
 | 03 · 2 dic 2026 | Conciliar: CFDI y bancos desde XML y PDF | [Práctica](episodios/03-conciliador-cfdi/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e03-v1.0.0) | [Transmisión](https://www.youtube.com/watch?v=k7be1WfqVa4) |
 | 04 · 9 dic 2026 | Analizar: XML de nómina y aguinaldo | [Práctica](episodios/04-nomina-nominaudit/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e04-v1.0.0) | [Transmisión](https://www.youtube.com/watch?v=6TQE_y8Slnk) | 
 | 05 · 16 dic 2026 | Decidir: criterio fiscal del IVA antes del código | [Práctica](episodios/05-iva-criterio/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e05-v1.0.0) · [Lab interactivo](https://fiscalistas.ai/labs/iva-criterio/) | [Transmisión](https://www.youtube.com/live/6wv8K1WqKfM) |
-| 06 · 23 dic 2026 | Construir: IVA Workpaper con criterio fiscal | [Práctica](episodios/06-iva-workpaper/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e06-v1.0.0) | [Transmisión](https://www.youtube.com/live/v79uMF6q-KE) |
+| 06 · 23 dic 2026 | Construir: IVA Workpaper con criterio fiscal | [Práctica](episodios/06-iva-workpaper/) · [Release](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e06-v1.0.1) | [Transmisión](https://www.youtube.com/live/v79uMF6q-KE) |
 
 Fechas futuras sujetas a confirmación. Los materiales se publican después de revisarlos.
 
@@ -107,17 +107,17 @@ Para el cálculo ciego del Prompt 02 de E04, usa únicamente los 250 XML princip
 
 Esta sesión se dedicó al criterio fiscal. La versión interactiva es un complemento educativo posterior; la construcción de la herramienta se desarrolla en el episodio 06. [Practicar en línea](https://fiscalistas.ai/labs/iva-criterio/) · [Transmisión](https://www.youtube.com/live/6wv8K1WqKfM).
 
-## Descargas del episodio 06 · v1.0.0
+## Descargas del episodio 06 · v1.0.1
 
-[Release e06-v1.0.0](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e06-v1.0.0) · **Manos a la IA #06 — IVA Workpaper: construcción en vivo**
+[Release e06-v1.0.1](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/tag/e06-v1.0.1) · **Manos a la IA #06 — IVA Workpaper: construcción en vivo**
 
 | Paquete | Descarga directa |
 |---|---|
-| Laboratorio principal y paquete para cálculo ciego | [E06_Laboratorio.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.0/E06_Laboratorio.zip) |
-| Especificación fiscal, cinco prompts y dependencias | [E06_Prompts.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.0/E06_Prompts.zip) |
-| IVA Workpaper 2.1 de respaldo y laboratorio secundario | [E06_IVA_Workpaper_Respaldo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.0/E06_IVA_Workpaper_Respaldo.zip) |
-| Kit completo público (incluye presentación) | [E06_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.0/E06_Kit_Completo.zip) |
-| Huellas SHA-256 | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.0/SHA256SUMS.txt) |
+| Laboratorio principal y paquete para cálculo ciego | [E06_Laboratorio.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.1/E06_Laboratorio.zip) |
+| Especificación fiscal, cinco prompts y dependencias | [E06_Prompts.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.1/E06_Prompts.zip) |
+| IVA Workpaper 2.1 de respaldo y laboratorio secundario | [E06_IVA_Workpaper_Respaldo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.1/E06_IVA_Workpaper_Respaldo.zip) |
+| Kit completo público (incluye presentación) | [E06_Kit_Completo.zip](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.1/E06_Kit_Completo.zip) |
+| Huellas SHA-256 | [SHA256SUMS.txt](https://github.com/fiscalistas-ai/manos-a-la-ia/releases/download/e06-v1.0.1/SHA256SUMS.txt) |
 
 Para el cálculo ciego, utiliza únicamente el paquete de insumos del laboratorio y el prompt 02. El respaldo no es la aplicación construida en directo y no es apto para el cierre fiscal real. [Práctica](episodios/06-iva-workpaper/) · [Transmisión](https://www.youtube.com/live/v79uMF6q-KE).
 

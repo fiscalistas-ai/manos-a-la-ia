@@ -1,15 +1,14 @@
-# 01 · Claude construye — IVA Workpaper (construcción en vivo)
+# 01 · Claude construye — IVA Workpaper
 
-**Dónde se ejecuta:** Claude Code, iniciado dentro de la carpeta aislada `E05_vivo` (ver `02_Conduccion/Instrucciones_Carpeta_Aislada.md`).
-**Qué hay en la carpeta:** `Laboratorio/` (XML, Bancos, Auxiliares), `00_Especificacion_Fiscal.md` (versión 1.1) y `vendor/` (PDF.js 4.10.38 y ExcelJS 4.4.0 con sus licencias y `LEEME_PDFJS.md`).
-**Qué NO hay:** la aplicación de respaldo, los controles privados ni resultados esperados.
-**Qué se obtiene:** una versión nueva, construida en vivo con la especificación pública y sin auditar. No es la versión 2.0 ni la 2.1 (la aplicación de respaldo): los dictámenes de las auditorías independientes no la cubren.
-**Precisión de la proporción:** cuatro decimales, hasta el diezmilésimo (CFF 17-A, último párrafo), conforme a la especificación 1.1. La versión histórica de seis decimales se conserva en `Historico/` solo como antecedente y no va en la carpeta aislada.
+**Dónde se ejecuta:** Claude Code, iniciado dentro de una carpeta de trabajo que contenga únicamente lo que se indica abajo.
+**Qué debe haber en la carpeta:** `Laboratorio/` (XML, Bancos, Auxiliares), `00_Especificacion_Fiscal.md` (versión 1.1) y `vendor/` (PDF.js 4.10.38 y ExcelJS 4.4.0 con sus licencias y `LEEME_PDFJS.md`).
+**Qué NO debe haber:** la aplicación de respaldo ni resultados de otra herramienta. Este archivo tampoco se copia a la carpeta: se pega solo el bloque.
+**Qué se obtiene:** una versión nueva, construida con la especificación pública y sin auditar. No es la versión 2.1 (la aplicación de respaldo): los dictámenes de las auditorías independientes no la cubren.
+**Precisión de la proporción:** cuatro decimales, hasta el diezmilésimo (CFF 17-A, último párrafo), conforme a la especificación 1.1.
 **PDF.js:** versión 4.10.38 en `vendor/`. Su uso está en `vendor/LEEME_PDFJS.md`.
+**Forma de trabajo:** la sección «CÓMO USAR TUS HERRAMIENTAS» le pide a Claude Code crear los archivos con sus herramientas de archivos y usar en la terminal solo dos órdenes fijas, para que las solicitudes de permiso sean pocas y fáciles de leer. El punto 6 pide que las tablas muestren el folio del complemento de pago y el del documento relacionado.
 
-**Cambio del 22 de diciembre, tras el ensayo:** se agregó la sección «CÓMO USAR TUS HERRAMIENTAS». No cambia ninguna regla fiscal ni el entregable: le pide a Claude Code crear los archivos con sus herramientas de archivos y usar en la terminal solo dos órdenes fijas, para que las solicitudes de permiso al aire sean pocas y fáciles de leer. No se ha probado en Windows. También se agregó al punto 6 que las tablas muestren el folio del complemento y el del documento relacionado: en el ensayo, la factura A-959 no dejaba ver su complemento CP-986 sin abrir la ficha.
-
-Copia y pega el prompt completo.
+Este es el prompt que se usó en la transmisión del 23 de diciembre de 2026. Copia y pega el bloque completo.
 
 ---
 
